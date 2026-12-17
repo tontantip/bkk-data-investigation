@@ -1,0 +1,7153 @@
+{
+  "meta": {
+    "brand": "BKK DATA INVESTIGATION",
+    "brand_sub": "PUBLIC DATA JOURNALISM · SPECIAL REPORT",
+    "title": "กรุงเทพฯ เมืองที่ขับไล่อนาคต",
+    "subtitle": "เมื่อคนรุ่นใหม่หนี ห้องคลอดร้าง และใจกลางเมืองถูกทิ้งไว้ให้คนชรา",
+    "age_labels": [
+      "0-4",
+      "5-9",
+      "10-14",
+      "15-19",
+      "20-24",
+      "25-29",
+      "30-34",
+      "35-39",
+      "40-44",
+      "45-49",
+      "50-54",
+      "55-59",
+      "60-64",
+      "65-69",
+      "70-74",
+      "75-79",
+      "80+"
+    ],
+    "sources": {
+      "master": {
+        "short": "สำนักบริหารการทะเบียน กรมการปกครอง (DOPA) & สยป. กทม. (BMA Open Data), พ.ศ. 2567",
+        "file": "bkk_50districts_master_demographics.csv",
+        "note": "ฐานข้อมูลบูรณาการ 50 เขต (รหัสเขต 1001–1050) ประชากรทะเบียนราษฎร โครงสร้างอายุ เกิด–ตาย และย้ายถิ่น"
+      },
+      "age": {
+        "short": "กรมการปกครอง (DOPA) & สำนักยุทธศาสตร์และประเมินผล กทม. (ชุดข้อมูลประชากรรายอายุ 50 เขต), พ.ศ. 2567",
+        "file": "bkk_50districts_population_by_age.csv",
+        "note": "จำแนก 17 กลุ่มอายุ (0–4 ถึง 80+ ปี), โครงสร้าง 3 วัย, OADR และดัชนีการสูงวัย (Aging Index)"
+      },
+      "vital": {
+        "short": "สำนักยุทธศาสตร์และประเมินผล กทม. (ตารางที่ 3-8, 3-9 รายงานสถิติ พ.ศ. 2567) & กรมการปกครอง",
+        "file": "bkk_50districts_vital_statistics.csv",
+        "note": "สถิติการเกิดและการตายรายเขต 50 เขต (พ.ศ. 2552–2561 และปีล่าสุด พ.ศ. 2567) หมายเหตุ: ยอดจดทะเบียนเกิดกระจุกตัวใน 3 เขตโรงพยาบาลใหญ่"
+      },
+      "migration_reg": {
+        "short": "สำนักบริหารการทะเบียน กรมการปกครอง (DOPA) & สยป. กทม. (สถิติย้ายเข้า–ย้ายออกทะเบียนราษฎร 10 ปี พ.ศ. 2552–2561)",
+        "file": "bkk_50districts_migration.csv",
+        "note": "การย้ายถิ่นตามทะเบียนบ้าน 50 เขต กทม. (สะสม 10 ปี พ.ศ. 2552–2561 และรายปี 2560–2561)"
+      },
+      "migration_nso_reasons": {
+        "short": "สำนักงานสถิติแห่งชาติ (สสช.) — การสำรวจการย้ายถิ่นของประชากร พ.ศ. 2568 (ตาราง T10–T11)",
+        "file": "bkk_migration_reasons.csv",
+        "note": "สาเหตุการย้ายถิ่นเข้า กทม. เทียบค่าเฉลี่ยทั่วประเทศ (สะท้อนประชากรแฝงที่ย้ายมาทำงาน/เช่าพักจริง)"
+      },
+      "migration_nso_household": {
+        "short": "สำนักงานสถิติแห่งชาติ (สสช.) — การสำรวจการย้ายถิ่นของประชากร พ.ศ. 2568 (รูปแบบครัวเรือน)",
+        "file": "bkk_migration_household_pattern_2568.csv",
+        "note": "สัดส่วนการย้ายถิ่นเข้า กทม. แบบตัวคนเดียว vs บางส่วนของครัวเรือน vs ทั้งครัวเรือน เทียบทั่วประเทศ"
+      },
+      "geojson": {
+        "short": "BMA Open Data / Bangkok 50 Districts Administrative Boundaries (GeoJSON)",
+        "file": "bkk_50districts.geojson",
+        "note": "ขอบเขตการปกครอง 50 สำนักงานเขต กรุงเทพมหานคร จับคู่รหัสเขต dcode 1001–1050 ครบ 100%"
+      }
+    }
+  },
+  "scoreboard": {
+    "total_districts": 50,
+    "total_pop_2567": 5455020,
+    "total_0_14": 843891,
+    "total_15_59": 3692991,
+    "total_60_plus": 918138,
+    "total_65_plus": 612709,
+    "vital_2567": {
+      "deaths_gt_births_count": 30,
+      "births_ge_deaths_count": 20,
+      "deaths_gt_births_pct": 60.0,
+      "births_ge_deaths_pct": 40.0,
+      "total_births": 52237,
+      "total_deaths": 49920,
+      "net_natural": 2317,
+      "top3_hospital_births": 14380,
+      "top3_hospital_share_pct": 27.53
+    },
+    "migration_10yr": {
+      "net_out_count": 38,
+      "net_in_count": 12,
+      "net_out_pct": 76.0,
+      "net_in_pct": 24.0,
+      "total_movein": 3496809,
+      "total_moveout": 4000705,
+      "total_net": -503896
+    },
+    "migration_2561": {
+      "net_out_count": 31,
+      "net_in_count": 19,
+      "total_net": -58630
+    },
+    "aging_2567": {
+      "pct_60_plus_weighted": 16.83,
+      "median_pct_60_plus": 18.16,
+      "oadr_weighted": 24.86,
+      "median_oadr": 26.96,
+      "complete_aged_count_20pct": 17,
+      "pct_youth_weighted": 15.47,
+      "pct_working_weighted": 67.7
+    }
+  },
+  "zones": [
+    {
+      "zone_bma": "กรุงเทพกลาง",
+      "district_count": 9,
+      "pop_total_2567": 593577,
+      "area_km2": 78.92,
+      "density_km2": 7521.2,
+      "pct_elderly_60_plus": 19.97,
+      "oadr_60_to_15_59": 30.02,
+      "natural_increase_2567": 780,
+      "cum_net_migration_10yr": -217298,
+      "deaths_gt_births_count": 6,
+      "net_out_10yr_count": 9
+    },
+    {
+      "zone_bma": "กรุงเทพใต้",
+      "district_count": 10,
+      "pop_total_2567": 763261,
+      "area_km2": 132.83,
+      "density_km2": 5746.3,
+      "pct_elderly_60_plus": 19.68,
+      "oadr_60_to_15_59": 29.76,
+      "natural_increase_2567": 5125,
+      "cum_net_migration_10yr": -229345,
+      "deaths_gt_births_count": 3,
+      "net_out_10yr_count": 10
+    },
+    {
+      "zone_bma": "กรุงเทพเหนือ",
+      "district_count": 7,
+      "pop_total_2567": 1047118,
+      "area_km2": 212.99,
+      "density_km2": 4916.2,
+      "pct_elderly_60_plus": 17.07,
+      "oadr_60_to_15_59": 24.97,
+      "natural_increase_2567": -1789,
+      "cum_net_migration_10yr": -2287,
+      "deaths_gt_births_count": 4,
+      "net_out_10yr_count": 3
+    },
+    {
+      "zone_bma": "กรุงเทพตะวันออก",
+      "district_count": 9,
+      "pop_total_2567": 1371376,
+      "area_km2": 693.88,
+      "density_km2": 1976.4,
+      "pct_elderly_60_plus": 12.92,
+      "oadr_60_to_15_59": 18.73,
+      "natural_increase_2567": 1054,
+      "cum_net_migration_10yr": 105896,
+      "deaths_gt_births_count": 6,
+      "net_out_10yr_count": 4
+    },
+    {
+      "zone_bma": "กรุงธนเหนือ",
+      "district_count": 8,
+      "pop_total_2567": 727124,
+      "area_km2": 149.96,
+      "density_km2": 4848.7,
+      "pct_elderly_60_plus": 20.67,
+      "oadr_60_to_15_59": 31.22,
+      "natural_increase_2567": -135,
+      "cum_net_migration_10yr": -145948,
+      "deaths_gt_births_count": 5,
+      "net_out_10yr_count": 8
+    },
+    {
+      "zone_bma": "กรุงธนใต้",
+      "district_count": 7,
+      "pop_total_2567": 952564,
+      "area_km2": 300.07,
+      "density_km2": 3174.5,
+      "pct_elderly_60_plus": 15.03,
+      "oadr_60_to_15_59": 22.02,
+      "natural_increase_2567": -2718,
+      "cum_net_migration_10yr": -14914,
+      "deaths_gt_births_count": 6,
+      "net_out_10yr_count": 4
+    }
+  ],
+  "districts": [
+    {
+      "dcode": 1001,
+      "district_th": "พระนคร",
+      "district_en": "Phra Nakhon",
+      "zone_bma": "กรุงเทพกลาง",
+      "pop_total_2567": 39399,
+      "pop_male_2567": 18530,
+      "pop_female_2567": 20869,
+      "households_2567": 19016,
+      "area_km2": 5.536,
+      "pop_density_km2": 7116.9,
+      "pop_0_14": 5284,
+      "pop_15_59": 24658,
+      "pop_60_plus": 9457,
+      "pop_65_plus": 6669,
+      "pct_youth_0_14": 13.41,
+      "pct_working_15_59": 62.59,
+      "pct_elderly_60_plus": 24.0,
+      "pct_elderly_65_plus": 16.93,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 38.35,
+      "oadr_65_to_15_64": 24.3,
+      "aging_index": 179.0,
+      "births_2567": 2,
+      "deaths_2567": 117,
+      "natural_increase_2567": -115,
+      "cbr_2567": 0.05,
+      "cdr_2567": 2.97,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 5,
+      "cum_deaths_10yr": 4495,
+      "cum_natural_increase_10yr": -4490,
+      "in_migration_2561": 2961,
+      "out_migration_2561": 11239,
+      "net_migration_2561": -8278,
+      "net_migration_rate_2561": -210.11,
+      "cum_movein_10yr": 29014,
+      "cum_moveout_10yr": 51443,
+      "cum_net_migration_10yr": -22429,
+      "rank_elderly_desc": 4,
+      "rank_oadr_desc": 4,
+      "rank_net_mig_10yr_asc": 15,
+      "rank_natural_asc": 26,
+      "rank_density_desc": 13,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        2.68,
+        3.98,
+        6.75,
+        6.0,
+        7.35,
+        6.17,
+        6.28,
+        6.8,
+        7.37,
+        7.61,
+        7.3,
+        7.7,
+        7.08,
+        5.94,
+        3.74,
+        3.09,
+        4.15
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 3461,
+          "out": 4341,
+          "net": -880
+        },
+        {
+          "year": 2553,
+          "in": 2965,
+          "out": 3573,
+          "net": -608
+        },
+        {
+          "year": 2554,
+          "in": 2892,
+          "out": 3842,
+          "net": -950
+        },
+        {
+          "year": 2555,
+          "in": 3189,
+          "out": 3790,
+          "net": -601
+        },
+        {
+          "year": 2556,
+          "in": 2909,
+          "out": 3543,
+          "net": -634
+        },
+        {
+          "year": 2557,
+          "in": 2647,
+          "out": 3590,
+          "net": -943
+        },
+        {
+          "year": 2558,
+          "in": 2515,
+          "out": 3589,
+          "net": -1074
+        },
+        {
+          "year": 2559,
+          "in": 2815,
+          "out": 3644,
+          "net": -829
+        },
+        {
+          "year": 2560,
+          "in": 2660,
+          "out": 10292,
+          "net": -7632
+        },
+        {
+          "year": 2561,
+          "in": 2961,
+          "out": 11239,
+          "net": -8278
+        }
+      ]
+    },
+    {
+      "dcode": 1002,
+      "district_th": "ดุสิต",
+      "district_en": "Dusit",
+      "zone_bma": "กรุงเทพกลาง",
+      "pop_total_2567": 74977,
+      "pop_male_2567": 35669,
+      "pop_female_2567": 39308,
+      "households_2567": 32869,
+      "area_km2": 10.665,
+      "pop_density_km2": 7030.2,
+      "pop_0_14": 8651,
+      "pop_15_59": 49416,
+      "pop_60_plus": 16910,
+      "pop_65_plus": 12203,
+      "pct_youth_0_14": 11.54,
+      "pct_working_15_59": 65.91,
+      "pct_elderly_60_plus": 22.55,
+      "pct_elderly_65_plus": 16.28,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 34.22,
+      "oadr_65_to_15_64": 22.55,
+      "aging_index": 195.5,
+      "births_2567": 1130,
+      "deaths_2567": 1460,
+      "natural_increase_2567": -330,
+      "cbr_2567": 15.07,
+      "cdr_2567": 19.47,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 27530,
+      "cum_deaths_10yr": 10170,
+      "cum_natural_increase_10yr": 17360,
+      "in_migration_2561": 9040,
+      "out_migration_2561": 4750,
+      "net_migration_2561": 4290,
+      "net_migration_rate_2561": 57.22,
+      "cum_movein_10yr": 77975,
+      "cum_moveout_10yr": 99792,
+      "cum_net_migration_10yr": -21817,
+      "rank_elderly_desc": 9,
+      "rank_oadr_desc": 10,
+      "rank_net_mig_10yr_asc": 16,
+      "rank_natural_asc": 16,
+      "rank_density_desc": 14,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        3.42,
+        3.79,
+        4.33,
+        5.51,
+        11.97,
+        6.37,
+        6.41,
+        6.49,
+        6.49,
+        6.71,
+        7.9,
+        8.05,
+        6.28,
+        4.74,
+        3.42,
+        2.99,
+        5.13
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 7534,
+          "out": 10797,
+          "net": -3263
+        },
+        {
+          "year": 2553,
+          "in": 7352,
+          "out": 10796,
+          "net": -3444
+        },
+        {
+          "year": 2554,
+          "in": 7890,
+          "out": 10189,
+          "net": -2299
+        },
+        {
+          "year": 2555,
+          "in": 7352,
+          "out": 10379,
+          "net": -3027
+        },
+        {
+          "year": 2556,
+          "in": 9233,
+          "out": 12305,
+          "net": -3072
+        },
+        {
+          "year": 2557,
+          "in": 6847,
+          "out": 11474,
+          "net": -4627
+        },
+        {
+          "year": 2558,
+          "in": 6430,
+          "out": 11133,
+          "net": -4703
+        },
+        {
+          "year": 2559,
+          "in": 9438,
+          "out": 13091,
+          "net": -3653
+        },
+        {
+          "year": 2560,
+          "in": 6859,
+          "out": 4878,
+          "net": 1981
+        },
+        {
+          "year": 2561,
+          "in": 9040,
+          "out": 4750,
+          "net": 4290
+        }
+      ]
+    },
+    {
+      "dcode": 1003,
+      "district_th": "หนองจอก",
+      "district_en": "Nong Chok",
+      "zone_bma": "กรุงเทพตะวันออก",
+      "pop_total_2567": 184231,
+      "pop_male_2567": 85680,
+      "pop_female_2567": 98551,
+      "households_2567": 74844,
+      "area_km2": 236.261,
+      "pop_density_km2": 779.8,
+      "pop_0_14": 38370,
+      "pop_15_59": 126914,
+      "pop_60_plus": 18947,
+      "pop_65_plus": 12321,
+      "pct_youth_0_14": 20.83,
+      "pct_working_15_59": 68.89,
+      "pct_elderly_60_plus": 10.28,
+      "pct_elderly_65_plus": 6.69,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 14.93,
+      "oadr_65_to_15_64": 9.23,
+      "aging_index": 49.4,
+      "births_2567": 615,
+      "deaths_2567": 1228,
+      "natural_increase_2567": -613,
+      "cbr_2567": 3.34,
+      "cdr_2567": 6.67,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 3704,
+      "cum_deaths_10yr": 6591,
+      "cum_natural_increase_10yr": -2887,
+      "in_migration_2561": 10546,
+      "out_migration_2561": 3373,
+      "net_migration_2561": 7173,
+      "net_migration_rate_2561": 38.93,
+      "cum_movein_10yr": 110820,
+      "cum_moveout_10yr": 69102,
+      "cum_net_migration_10yr": 41718,
+      "rank_elderly_desc": 49,
+      "rank_oadr_desc": 49,
+      "rank_net_mig_10yr_asc": 49,
+      "rank_natural_asc": 4,
+      "rank_density_desc": 50,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "ห้องคลอดร้าง",
+        "ชานเมืองโตแต่ไม่ครบ"
+      ],
+      "matched_case_ids": [
+        "punggol",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        6.26,
+        7.14,
+        7.42,
+        7.65,
+        7.55,
+        6.6,
+        7.03,
+        8.56,
+        9.1,
+        9.42,
+        7.65,
+        5.34,
+        3.6,
+        2.57,
+        1.56,
+        1.28,
+        1.28
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 11544,
+          "out": 7294,
+          "net": 4250
+        },
+        {
+          "year": 2553,
+          "in": 11400,
+          "out": 7683,
+          "net": 3717
+        },
+        {
+          "year": 2554,
+          "in": 11730,
+          "out": 8410,
+          "net": 3320
+        },
+        {
+          "year": 2555,
+          "in": 11498,
+          "out": 8223,
+          "net": 3275
+        },
+        {
+          "year": 2556,
+          "in": 11094,
+          "out": 7920,
+          "net": 3174
+        },
+        {
+          "year": 2557,
+          "in": 10765,
+          "out": 7722,
+          "net": 3043
+        },
+        {
+          "year": 2558,
+          "in": 10681,
+          "out": 7611,
+          "net": 3070
+        },
+        {
+          "year": 2559,
+          "in": 10747,
+          "out": 7536,
+          "net": 3211
+        },
+        {
+          "year": 2560,
+          "in": 10815,
+          "out": 3330,
+          "net": 7485
+        },
+        {
+          "year": 2561,
+          "in": 10546,
+          "out": 3373,
+          "net": 7173
+        }
+      ]
+    },
+    {
+      "dcode": 1004,
+      "district_th": "บางรัก",
+      "district_en": "Bang Rak",
+      "zone_bma": "กรุงเทพใต้",
+      "pop_total_2567": 41701,
+      "pop_male_2567": 19497,
+      "pop_female_2567": 22204,
+      "households_2567": 36025,
+      "area_km2": 5.536,
+      "pop_density_km2": 7532.7,
+      "pop_0_14": 4679,
+      "pop_15_59": 26317,
+      "pop_60_plus": 10705,
+      "pop_65_plus": 7549,
+      "pct_youth_0_14": 11.22,
+      "pct_working_15_59": 63.11,
+      "pct_elderly_60_plus": 25.67,
+      "pct_elderly_65_plus": 18.1,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 40.68,
+      "oadr_65_to_15_64": 25.61,
+      "aging_index": 228.8,
+      "births_2567": 1376,
+      "deaths_2567": 1368,
+      "natural_increase_2567": 8,
+      "cbr_2567": 33.0,
+      "cdr_2567": 32.8,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 48038,
+      "cum_deaths_10yr": 7112,
+      "cum_natural_increase_10yr": 40926,
+      "in_migration_2561": 2288,
+      "out_migration_2561": 5174,
+      "net_migration_2561": -2886,
+      "net_migration_rate_2561": -69.21,
+      "cum_movein_10yr": 17271,
+      "cum_moveout_10yr": 56430,
+      "cum_net_migration_10yr": -39159,
+      "rank_elderly_desc": 2,
+      "rank_oadr_desc": 2,
+      "rank_net_mig_10yr_asc": 4,
+      "rank_natural_asc": 33,
+      "rank_density_desc": 12,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        3.15,
+        3.76,
+        4.32,
+        5.16,
+        6.48,
+        6.88,
+        7.08,
+        7.54,
+        7.23,
+        7.22,
+        7.61,
+        7.91,
+        7.57,
+        6.83,
+        4.07,
+        3.21,
+        4.0
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 1878,
+          "out": 5586,
+          "net": -3708
+        },
+        {
+          "year": 2553,
+          "in": 1797,
+          "out": 5191,
+          "net": -3394
+        },
+        {
+          "year": 2554,
+          "in": 1626,
+          "out": 5153,
+          "net": -3527
+        },
+        {
+          "year": 2555,
+          "in": 1614,
+          "out": 5582,
+          "net": -3968
+        },
+        {
+          "year": 2556,
+          "in": 1649,
+          "out": 6496,
+          "net": -4847
+        },
+        {
+          "year": 2557,
+          "in": 1533,
+          "out": 6043,
+          "net": -4510
+        },
+        {
+          "year": 2558,
+          "in": 1499,
+          "out": 5948,
+          "net": -4449
+        },
+        {
+          "year": 2559,
+          "in": 1656,
+          "out": 5967,
+          "net": -4311
+        },
+        {
+          "year": 2560,
+          "in": 1731,
+          "out": 5290,
+          "net": -3559
+        },
+        {
+          "year": 2561,
+          "in": 2288,
+          "out": 5174,
+          "net": -2886
+        }
+      ]
+    },
+    {
+      "dcode": 1005,
+      "district_th": "บางเขน",
+      "district_en": "Bang Khen",
+      "zone_bma": "กรุงเทพเหนือ",
+      "pop_total_2567": 186227,
+      "pop_male_2567": 90282,
+      "pop_female_2567": 95945,
+      "households_2567": 119489,
+      "area_km2": 42.123,
+      "pop_density_km2": 4421.0,
+      "pop_0_14": 26894,
+      "pop_15_59": 130469,
+      "pop_60_plus": 28864,
+      "pop_65_plus": 19048,
+      "pct_youth_0_14": 14.44,
+      "pct_working_15_59": 70.06,
+      "pct_elderly_60_plus": 15.5,
+      "pct_elderly_65_plus": 10.23,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 22.12,
+      "oadr_65_to_15_64": 13.58,
+      "aging_index": 107.3,
+      "births_2567": 161,
+      "deaths_2567": 624,
+      "natural_increase_2567": -463,
+      "cbr_2567": 0.86,
+      "cdr_2567": 3.35,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 7932,
+      "cum_deaths_10yr": 6842,
+      "cum_natural_increase_10yr": 1090,
+      "in_migration_2561": 7999,
+      "out_migration_2561": 4890,
+      "net_migration_2561": 3109,
+      "net_migration_rate_2561": 16.69,
+      "cum_movein_10yr": 130696,
+      "cum_moveout_10yr": 115936,
+      "cum_net_migration_10yr": 14760,
+      "rank_elderly_desc": 38,
+      "rank_oadr_desc": 39,
+      "rank_net_mig_10yr_asc": 42,
+      "rank_natural_asc": 9,
+      "rank_density_desc": 34,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "ห้องคลอดร้าง",
+        "ชานเมืองโตแต่ไม่ครบ"
+      ],
+      "matched_case_ids": [
+        "punggol",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        4.4,
+        4.88,
+        5.16,
+        5.97,
+        7.38,
+        6.4,
+        7.4,
+        9.0,
+        8.88,
+        9.18,
+        8.55,
+        7.29,
+        5.27,
+        3.83,
+        2.53,
+        1.83,
+        2.04
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 16617,
+          "out": 14262,
+          "net": 2355
+        },
+        {
+          "year": 2553,
+          "in": 15512,
+          "out": 13287,
+          "net": 2225
+        },
+        {
+          "year": 2554,
+          "in": 14312,
+          "out": 13711,
+          "net": 601
+        },
+        {
+          "year": 2555,
+          "in": 14858,
+          "out": 13304,
+          "net": 1554
+        },
+        {
+          "year": 2556,
+          "in": 13709,
+          "out": 12965,
+          "net": 744
+        },
+        {
+          "year": 2557,
+          "in": 12711,
+          "out": 12767,
+          "net": -56
+        },
+        {
+          "year": 2558,
+          "in": 12317,
+          "out": 12299,
+          "net": 18
+        },
+        {
+          "year": 2559,
+          "in": 14337,
+          "out": 13537,
+          "net": 800
+        },
+        {
+          "year": 2560,
+          "in": 8324,
+          "out": 4914,
+          "net": 3410
+        },
+        {
+          "year": 2561,
+          "in": 7999,
+          "out": 4890,
+          "net": 3109
+        }
+      ]
+    },
+    {
+      "dcode": 1006,
+      "district_th": "บางกะปิ",
+      "district_en": "Bang Kapi",
+      "zone_bma": "กรุงเทพตะวันออก",
+      "pop_total_2567": 140752,
+      "pop_male_2567": 66126,
+      "pop_female_2567": 74626,
+      "households_2567": 117821,
+      "area_km2": 28.523,
+      "pop_density_km2": 4934.7,
+      "pop_0_14": 21756,
+      "pop_15_59": 96321,
+      "pop_60_plus": 22675,
+      "pop_65_plus": 15082,
+      "pct_youth_0_14": 15.46,
+      "pct_working_15_59": 68.43,
+      "pct_elderly_60_plus": 16.11,
+      "pct_elderly_65_plus": 10.72,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 23.54,
+      "oadr_65_to_15_64": 14.51,
+      "aging_index": 104.2,
+      "births_2567": 528,
+      "deaths_2567": 708,
+      "natural_increase_2567": -180,
+      "cbr_2567": 3.75,
+      "cdr_2567": 5.03,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 10642,
+      "cum_deaths_10yr": 7866,
+      "cum_natural_increase_10yr": 2776,
+      "in_migration_2561": 3396,
+      "out_migration_2561": 3503,
+      "net_migration_2561": -107,
+      "net_migration_rate_2561": -0.76,
+      "cum_movein_10yr": 85768,
+      "cum_moveout_10yr": 89061,
+      "cum_net_migration_10yr": -3293,
+      "rank_elderly_desc": 36,
+      "rank_oadr_desc": 35,
+      "rank_net_mig_10yr_asc": 34,
+      "rank_natural_asc": 25,
+      "rank_density_desc": 27,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "nagareyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        4.56,
+        5.27,
+        5.62,
+        6.0,
+        6.4,
+        6.29,
+        7.5,
+        9.54,
+        9.15,
+        8.95,
+        7.76,
+        6.85,
+        5.39,
+        4.06,
+        2.57,
+        1.93,
+        2.16
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 11369,
+          "out": 11425,
+          "net": -56
+        },
+        {
+          "year": 2553,
+          "in": 9980,
+          "out": 10915,
+          "net": -935
+        },
+        {
+          "year": 2554,
+          "in": 9547,
+          "out": 10488,
+          "net": -941
+        },
+        {
+          "year": 2555,
+          "in": 9719,
+          "out": 10134,
+          "net": -415
+        },
+        {
+          "year": 2556,
+          "in": 10213,
+          "out": 9851,
+          "net": 362
+        },
+        {
+          "year": 2557,
+          "in": 9317,
+          "out": 9852,
+          "net": -535
+        },
+        {
+          "year": 2558,
+          "in": 9292,
+          "out": 9549,
+          "net": -257
+        },
+        {
+          "year": 2559,
+          "in": 9016,
+          "out": 9826,
+          "net": -810
+        },
+        {
+          "year": 2560,
+          "in": 3919,
+          "out": 3518,
+          "net": 401
+        },
+        {
+          "year": 2561,
+          "in": 3396,
+          "out": 3503,
+          "net": -107
+        }
+      ]
+    },
+    {
+      "dcode": 1007,
+      "district_th": "ปทุมวัน",
+      "district_en": "Pathum Wan",
+      "zone_bma": "กรุงเทพใต้",
+      "pop_total_2567": 39345,
+      "pop_male_2567": 19110,
+      "pop_female_2567": 20235,
+      "households_2567": 32452,
+      "area_km2": 8.369,
+      "pop_density_km2": 4701.3,
+      "pop_0_14": 4857,
+      "pop_15_59": 26287,
+      "pop_60_plus": 8201,
+      "pop_65_plus": 5559,
+      "pct_youth_0_14": 12.34,
+      "pct_working_15_59": 66.81,
+      "pct_elderly_60_plus": 20.84,
+      "pct_elderly_65_plus": 14.13,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 31.2,
+      "oadr_65_to_15_64": 19.22,
+      "aging_index": 168.8,
+      "births_2567": 4175,
+      "deaths_2567": 2140,
+      "natural_increase_2567": 2035,
+      "cbr_2567": 106.11,
+      "cdr_2567": 54.39,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 71844,
+      "cum_deaths_10yr": 11849,
+      "cum_natural_increase_10yr": 59995,
+      "in_migration_2561": 2074,
+      "out_migration_2561": 8308,
+      "net_migration_2561": -6234,
+      "net_migration_rate_2561": -158.44,
+      "cum_movein_10yr": 22874,
+      "cum_moveout_10yr": 78877,
+      "cum_net_migration_10yr": -56003,
+      "rank_elderly_desc": 13,
+      "rank_oadr_desc": 15,
+      "rank_net_mig_10yr_asc": 2,
+      "rank_natural_asc": 50,
+      "rank_density_desc": 30,
+      "is_hospital_hub": true,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "vienna",
+        "toyama"
+      ],
+      "age_17_pct": [
+        3.33,
+        4.0,
+        5.01,
+        6.35,
+        8.68,
+        7.3,
+        7.13,
+        7.82,
+        7.08,
+        7.52,
+        7.66,
+        7.28,
+        6.71,
+        5.47,
+        3.04,
+        2.42,
+        3.19
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 2753,
+          "out": 6138,
+          "net": -3385
+        },
+        {
+          "year": 2553,
+          "in": 2880,
+          "out": 6134,
+          "net": -3254
+        },
+        {
+          "year": 2554,
+          "in": 2245,
+          "out": 5804,
+          "net": -3559
+        },
+        {
+          "year": 2555,
+          "in": 2170,
+          "out": 5393,
+          "net": -3223
+        },
+        {
+          "year": 2556,
+          "in": 2490,
+          "out": 10630,
+          "net": -8140
+        },
+        {
+          "year": 2557,
+          "in": 2173,
+          "out": 9875,
+          "net": -7702
+        },
+        {
+          "year": 2558,
+          "in": 2183,
+          "out": 9502,
+          "net": -7319
+        },
+        {
+          "year": 2559,
+          "in": 2016,
+          "out": 8863,
+          "net": -6847
+        },
+        {
+          "year": 2560,
+          "in": 1890,
+          "out": 8230,
+          "net": -6340
+        },
+        {
+          "year": 2561,
+          "in": 2074,
+          "out": 8308,
+          "net": -6234
+        }
+      ]
+    },
+    {
+      "dcode": 1008,
+      "district_th": "ป้อมปราบศัตรูพ่าย",
+      "district_en": "Pom Prap Sattru Phai",
+      "zone_bma": "กรุงเทพกลาง",
+      "pop_total_2567": 36905,
+      "pop_male_2567": 18021,
+      "pop_female_2567": 18884,
+      "households_2567": 19623,
+      "area_km2": 1.931,
+      "pop_density_km2": 19111.9,
+      "pop_0_14": 4218,
+      "pop_15_59": 23432,
+      "pop_60_plus": 9255,
+      "pop_65_plus": 6396,
+      "pct_youth_0_14": 11.43,
+      "pct_working_15_59": 63.49,
+      "pct_elderly_60_plus": 25.08,
+      "pct_elderly_65_plus": 17.33,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 39.5,
+      "oadr_65_to_15_64": 24.33,
+      "aging_index": 219.4,
+      "births_2567": 879,
+      "deaths_2567": 1187,
+      "natural_increase_2567": -308,
+      "cbr_2567": 23.82,
+      "cdr_2567": 32.16,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 21460,
+      "cum_deaths_10yr": 6586,
+      "cum_natural_increase_10yr": 14874,
+      "in_migration_2561": 1222,
+      "out_migration_2561": 6252,
+      "net_migration_2561": -5030,
+      "net_migration_rate_2561": -136.3,
+      "cum_movein_10yr": 13853,
+      "cum_moveout_10yr": 44815,
+      "cum_net_migration_10yr": -30962,
+      "rank_elderly_desc": 3,
+      "rank_oadr_desc": 3,
+      "rank_net_mig_10yr_asc": 6,
+      "rank_natural_asc": 18,
+      "rank_density_desc": 1,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        3.17,
+        3.74,
+        4.52,
+        5.74,
+        6.85,
+        6.9,
+        6.46,
+        7.24,
+        7.09,
+        7.13,
+        7.68,
+        8.4,
+        7.75,
+        6.46,
+        3.67,
+        3.11,
+        4.09
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 1797,
+          "out": 4773,
+          "net": -2976
+        },
+        {
+          "year": 2553,
+          "in": 1587,
+          "out": 4340,
+          "net": -2753
+        },
+        {
+          "year": 2554,
+          "in": 1441,
+          "out": 4392,
+          "net": -2951
+        },
+        {
+          "year": 2555,
+          "in": 1413,
+          "out": 3992,
+          "net": -2579
+        },
+        {
+          "year": 2556,
+          "in": 1380,
+          "out": 3859,
+          "net": -2479
+        },
+        {
+          "year": 2557,
+          "in": 1364,
+          "out": 3852,
+          "net": -2488
+        },
+        {
+          "year": 2558,
+          "in": 1249,
+          "out": 3615,
+          "net": -2366
+        },
+        {
+          "year": 2559,
+          "in": 1200,
+          "out": 3340,
+          "net": -2140
+        },
+        {
+          "year": 2560,
+          "in": 1200,
+          "out": 6400,
+          "net": -5200
+        },
+        {
+          "year": 2561,
+          "in": 1222,
+          "out": 6252,
+          "net": -5030
+        }
+      ]
+    },
+    {
+      "dcode": 1009,
+      "district_th": "พระโขนง",
+      "district_en": "Phra Khanong",
+      "zone_bma": "กรุงเทพใต้",
+      "pop_total_2567": 85070,
+      "pop_male_2567": 37951,
+      "pop_female_2567": 47119,
+      "households_2567": 65282,
+      "area_km2": 13.986,
+      "pop_density_km2": 6082.5,
+      "pop_0_14": 11137,
+      "pop_15_59": 57621,
+      "pop_60_plus": 16312,
+      "pop_65_plus": 11006,
+      "pct_youth_0_14": 13.09,
+      "pct_working_15_59": 67.73,
+      "pct_elderly_60_plus": 19.17,
+      "pct_elderly_65_plus": 12.94,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 28.31,
+      "oadr_65_to_15_64": 17.49,
+      "aging_index": 146.5,
+      "births_2567": 55,
+      "deaths_2567": 338,
+      "natural_increase_2567": -283,
+      "cbr_2567": 0.65,
+      "cdr_2567": 3.97,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 35,
+      "cum_deaths_10yr": 8371,
+      "cum_natural_increase_10yr": -8336,
+      "in_migration_2561": 4058,
+      "out_migration_2561": 6820,
+      "net_migration_2561": -2762,
+      "net_migration_rate_2561": -32.47,
+      "cum_movein_10yr": 50512,
+      "cum_moveout_10yr": 57629,
+      "cum_net_migration_10yr": -7117,
+      "rank_elderly_desc": 21,
+      "rank_oadr_desc": 23,
+      "rank_net_mig_10yr_asc": 32,
+      "rank_natural_asc": 20,
+      "rank_density_desc": 20,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "nagareyama",
+        "toyama"
+      ],
+      "age_17_pct": [
+        3.86,
+        4.34,
+        4.9,
+        5.96,
+        7.05,
+        7.26,
+        7.6,
+        8.16,
+        7.85,
+        7.92,
+        8.29,
+        7.64,
+        6.24,
+        4.84,
+        3.08,
+        2.29,
+        2.73
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 5941,
+          "out": 6129,
+          "net": -188
+        },
+        {
+          "year": 2553,
+          "in": 5243,
+          "out": 5925,
+          "net": -682
+        },
+        {
+          "year": 2554,
+          "in": 5034,
+          "out": 5532,
+          "net": -498
+        },
+        {
+          "year": 2555,
+          "in": 4873,
+          "out": 5362,
+          "net": -489
+        },
+        {
+          "year": 2556,
+          "in": 4989,
+          "out": 5123,
+          "net": -134
+        },
+        {
+          "year": 2557,
+          "in": 5266,
+          "out": 5000,
+          "net": 266
+        },
+        {
+          "year": 2558,
+          "in": 5147,
+          "out": 4846,
+          "net": 301
+        },
+        {
+          "year": 2559,
+          "in": 5586,
+          "out": 5796,
+          "net": -210
+        },
+        {
+          "year": 2560,
+          "in": 4375,
+          "out": 7096,
+          "net": -2721
+        },
+        {
+          "year": 2561,
+          "in": 4058,
+          "out": 6820,
+          "net": -2762
+        }
+      ]
+    },
+    {
+      "dcode": 1010,
+      "district_th": "มีนบุรี",
+      "district_en": "Min Buri",
+      "zone_bma": "กรุงเทพตะวันออก",
+      "pop_total_2567": 139427,
+      "pop_male_2567": 65638,
+      "pop_female_2567": 73789,
+      "households_2567": 66394,
+      "area_km2": 63.645,
+      "pop_density_km2": 2190.7,
+      "pop_0_14": 26732,
+      "pop_15_59": 96027,
+      "pop_60_plus": 16668,
+      "pop_65_plus": 10402,
+      "pct_youth_0_14": 19.17,
+      "pct_working_15_59": 68.87,
+      "pct_elderly_60_plus": 11.95,
+      "pct_elderly_65_plus": 7.46,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 17.36,
+      "oadr_65_to_15_64": 10.17,
+      "aging_index": 62.4,
+      "births_2567": 2208,
+      "deaths_2567": 945,
+      "natural_increase_2567": 1263,
+      "cbr_2567": 15.84,
+      "cdr_2567": 6.78,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 45640,
+      "cum_deaths_10yr": 7685,
+      "cum_natural_increase_10yr": 37955,
+      "in_migration_2561": 8070,
+      "out_migration_2561": 8300,
+      "net_migration_2561": -230,
+      "net_migration_rate_2561": -1.65,
+      "cum_movein_10yr": 94229,
+      "cum_moveout_10yr": 107818,
+      "cum_net_migration_10yr": -13589,
+      "rank_elderly_desc": 47,
+      "rank_oadr_desc": 47,
+      "rank_net_mig_10yr_asc": 24,
+      "rank_natural_asc": 45,
+      "rank_density_desc": 45,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "vienna"
+      ],
+      "age_17_pct": [
+        5.54,
+        6.57,
+        7.06,
+        7.19,
+        7.42,
+        6.37,
+        6.85,
+        8.33,
+        8.79,
+        9.23,
+        8.31,
+        6.39,
+        4.49,
+        3.05,
+        1.78,
+        1.35,
+        1.28
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 11085,
+          "out": 10491,
+          "net": 594
+        },
+        {
+          "year": 2553,
+          "in": 10224,
+          "out": 10444,
+          "net": -220
+        },
+        {
+          "year": 2554,
+          "in": 9786,
+          "out": 10677,
+          "net": -891
+        },
+        {
+          "year": 2555,
+          "in": 9588,
+          "out": 10677,
+          "net": -1089
+        },
+        {
+          "year": 2556,
+          "in": 9840,
+          "out": 12090,
+          "net": -2250
+        },
+        {
+          "year": 2557,
+          "in": 9419,
+          "out": 11916,
+          "net": -2497
+        },
+        {
+          "year": 2558,
+          "in": 8969,
+          "out": 12268,
+          "net": -3299
+        },
+        {
+          "year": 2559,
+          "in": 8763,
+          "out": 12231,
+          "net": -3468
+        },
+        {
+          "year": 2560,
+          "in": 8485,
+          "out": 8724,
+          "net": -239
+        },
+        {
+          "year": 2561,
+          "in": 8070,
+          "out": 8300,
+          "net": -230
+        }
+      ]
+    },
+    {
+      "dcode": 1011,
+      "district_th": "ลาดกระบัง",
+      "district_en": "Lat Krabang",
+      "zone_bma": "กรุงเทพตะวันออก",
+      "pop_total_2567": 181253,
+      "pop_male_2567": 85480,
+      "pop_female_2567": 95773,
+      "households_2567": 108362,
+      "area_km2": 123.859,
+      "pop_density_km2": 1463.4,
+      "pop_0_14": 34081,
+      "pop_15_59": 126731,
+      "pop_60_plus": 20441,
+      "pop_65_plus": 12738,
+      "pct_youth_0_14": 18.8,
+      "pct_working_15_59": 69.92,
+      "pct_elderly_60_plus": 11.28,
+      "pct_elderly_65_plus": 7.03,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 16.13,
+      "oadr_65_to_15_64": 9.48,
+      "aging_index": 60.0,
+      "births_2567": 288,
+      "deaths_2567": 865,
+      "natural_increase_2567": -577,
+      "cbr_2567": 1.59,
+      "cdr_2567": 4.77,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 3065,
+      "cum_deaths_10yr": 6889,
+      "cum_natural_increase_10yr": -3824,
+      "in_migration_2561": 11594,
+      "out_migration_2561": 7026,
+      "net_migration_2561": 4568,
+      "net_migration_rate_2561": 25.2,
+      "cum_movein_10yr": 129360,
+      "cum_moveout_10yr": 92340,
+      "cum_net_migration_10yr": 37020,
+      "rank_elderly_desc": 48,
+      "rank_oadr_desc": 48,
+      "rank_net_mig_10yr_asc": 48,
+      "rank_natural_asc": 7,
+      "rank_density_desc": 49,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "ห้องคลอดร้าง",
+        "ชานเมืองโตแต่ไม่ครบ"
+      ],
+      "matched_case_ids": [
+        "punggol",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        5.85,
+        6.25,
+        6.71,
+        6.97,
+        7.22,
+        6.62,
+        7.88,
+        9.07,
+        8.87,
+        8.99,
+        8.17,
+        6.13,
+        4.25,
+        2.8,
+        1.65,
+        1.29,
+        1.29
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 16392,
+          "out": 10844,
+          "net": 5548
+        },
+        {
+          "year": 2553,
+          "in": 15118,
+          "out": 9875,
+          "net": 5243
+        },
+        {
+          "year": 2554,
+          "in": 14147,
+          "out": 10210,
+          "net": 3937
+        },
+        {
+          "year": 2555,
+          "in": 12587,
+          "out": 9835,
+          "net": 2752
+        },
+        {
+          "year": 2556,
+          "in": 12377,
+          "out": 9526,
+          "net": 2851
+        },
+        {
+          "year": 2557,
+          "in": 12478,
+          "out": 9398,
+          "net": 3080
+        },
+        {
+          "year": 2558,
+          "in": 11494,
+          "out": 9167,
+          "net": 2327
+        },
+        {
+          "year": 2559,
+          "in": 11843,
+          "out": 9343,
+          "net": 2500
+        },
+        {
+          "year": 2560,
+          "in": 11330,
+          "out": 7116,
+          "net": 4214
+        },
+        {
+          "year": 2561,
+          "in": 11594,
+          "out": 7026,
+          "net": 4568
+        }
+      ]
+    },
+    {
+      "dcode": 1012,
+      "district_th": "ยานนาวา",
+      "district_en": "Yan Nawa",
+      "zone_bma": "กรุงเทพใต้",
+      "pop_total_2567": 72833,
+      "pop_male_2567": 33567,
+      "pop_female_2567": 39266,
+      "households_2567": 54412,
+      "area_km2": 16.662,
+      "pop_density_km2": 4371.2,
+      "pop_0_14": 10733,
+      "pop_15_59": 48270,
+      "pop_60_plus": 13830,
+      "pop_65_plus": 9229,
+      "pct_youth_0_14": 14.74,
+      "pct_working_15_59": 66.27,
+      "pct_elderly_60_plus": 18.99,
+      "pct_elderly_65_plus": 12.67,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 28.65,
+      "oadr_65_to_15_64": 17.46,
+      "aging_index": 128.8,
+      "births_2567": 4,
+      "deaths_2567": 191,
+      "natural_increase_2567": -187,
+      "cbr_2567": 0.05,
+      "cdr_2567": 2.62,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 46,
+      "cum_deaths_10yr": 4422,
+      "cum_natural_increase_10yr": -4376,
+      "in_migration_2561": 3537,
+      "out_migration_2561": 7581,
+      "net_migration_2561": -4044,
+      "net_migration_rate_2561": -55.52,
+      "cum_movein_10yr": 42560,
+      "cum_moveout_10yr": 53645,
+      "cum_net_migration_10yr": -11085,
+      "rank_elderly_desc": 22,
+      "rank_oadr_desc": 21,
+      "rank_net_mig_10yr_asc": 26,
+      "rank_natural_asc": 23,
+      "rank_density_desc": 35,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "vienna",
+        "toyama"
+      ],
+      "age_17_pct": [
+        4.36,
+        4.94,
+        5.44,
+        6.18,
+        6.74,
+        6.89,
+        7.71,
+        8.27,
+        7.88,
+        7.78,
+        7.68,
+        7.15,
+        6.32,
+        4.89,
+        2.99,
+        2.11,
+        2.68
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 4799,
+          "out": 5479,
+          "net": -680
+        },
+        {
+          "year": 2553,
+          "in": 4621,
+          "out": 5476,
+          "net": -855
+        },
+        {
+          "year": 2554,
+          "in": 4300,
+          "out": 5352,
+          "net": -1052
+        },
+        {
+          "year": 2555,
+          "in": 4331,
+          "out": 4871,
+          "net": -540
+        },
+        {
+          "year": 2556,
+          "in": 4636,
+          "out": 4523,
+          "net": 113
+        },
+        {
+          "year": 2557,
+          "in": 4307,
+          "out": 4257,
+          "net": 50
+        },
+        {
+          "year": 2558,
+          "in": 3981,
+          "out": 4161,
+          "net": -180
+        },
+        {
+          "year": 2559,
+          "in": 4083,
+          "out": 4188,
+          "net": -105
+        },
+        {
+          "year": 2560,
+          "in": 3965,
+          "out": 7757,
+          "net": -3792
+        },
+        {
+          "year": 2561,
+          "in": 3537,
+          "out": 7581,
+          "net": -4044
+        }
+      ]
+    },
+    {
+      "dcode": 1013,
+      "district_th": "สัมพันธวงศ์",
+      "district_en": "Samphanthawong",
+      "zone_bma": "กรุงเทพกลาง",
+      "pop_total_2567": 18845,
+      "pop_male_2567": 9144,
+      "pop_female_2567": 9701,
+      "households_2567": 13160,
+      "area_km2": 1.416,
+      "pop_density_km2": 13308.6,
+      "pop_0_14": 1902,
+      "pop_15_59": 11903,
+      "pop_60_plus": 5040,
+      "pop_65_plus": 3503,
+      "pct_youth_0_14": 10.09,
+      "pct_working_15_59": 63.16,
+      "pct_elderly_60_plus": 26.74,
+      "pct_elderly_65_plus": 18.59,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 42.34,
+      "oadr_65_to_15_64": 26.06,
+      "aging_index": 265.0,
+      "births_2567": 0,
+      "deaths_2567": 56,
+      "natural_increase_2567": -56,
+      "cbr_2567": 0.0,
+      "cdr_2567": 2.97,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 4,
+      "cum_deaths_10yr": 3595,
+      "cum_natural_increase_10yr": -3591,
+      "in_migration_2561": 681,
+      "out_migration_2561": 4281,
+      "net_migration_2561": -3600,
+      "net_migration_rate_2561": -191.03,
+      "cum_movein_10yr": 7543,
+      "cum_moveout_10yr": 18084,
+      "cum_net_migration_10yr": -10541,
+      "rank_elderly_desc": 1,
+      "rank_oadr_desc": 1,
+      "rank_net_mig_10yr_asc": 27,
+      "rank_natural_asc": 29,
+      "rank_density_desc": 2,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        2.64,
+        3.13,
+        4.32,
+        5.39,
+        6.45,
+        6.91,
+        6.62,
+        6.89,
+        7.47,
+        7.34,
+        7.77,
+        8.32,
+        8.16,
+        6.79,
+        4.29,
+        3.27,
+        4.23
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 1036,
+          "out": 1330,
+          "net": -294
+        },
+        {
+          "year": 2553,
+          "in": 815,
+          "out": 1200,
+          "net": -385
+        },
+        {
+          "year": 2554,
+          "in": 753,
+          "out": 1097,
+          "net": -344
+        },
+        {
+          "year": 2555,
+          "in": 783,
+          "out": 1165,
+          "net": -382
+        },
+        {
+          "year": 2556,
+          "in": 816,
+          "out": 1143,
+          "net": -327
+        },
+        {
+          "year": 2557,
+          "in": 740,
+          "out": 1092,
+          "net": -352
+        },
+        {
+          "year": 2558,
+          "in": 621,
+          "out": 1083,
+          "net": -462
+        },
+        {
+          "year": 2559,
+          "in": 673,
+          "out": 1268,
+          "net": -595
+        },
+        {
+          "year": 2560,
+          "in": 625,
+          "out": 4425,
+          "net": -3800
+        },
+        {
+          "year": 2561,
+          "in": 681,
+          "out": 4281,
+          "net": -3600
+        }
+      ]
+    },
+    {
+      "dcode": 1014,
+      "district_th": "พญาไท",
+      "district_en": "Phaya Thai",
+      "zone_bma": "กรุงเทพกลาง",
+      "pop_total_2567": 62632,
+      "pop_male_2567": 29553,
+      "pop_female_2567": 33079,
+      "households_2567": 46536,
+      "area_km2": 9.595,
+      "pop_density_km2": 6527.6,
+      "pop_0_14": 8880,
+      "pop_15_59": 42589,
+      "pop_60_plus": 11163,
+      "pop_65_plus": 7790,
+      "pct_youth_0_14": 14.18,
+      "pct_working_15_59": 68.0,
+      "pct_elderly_60_plus": 17.82,
+      "pct_elderly_65_plus": 12.44,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 26.21,
+      "oadr_65_to_15_64": 16.95,
+      "aging_index": 125.7,
+      "births_2567": 1015,
+      "deaths_2567": 609,
+      "natural_increase_2567": 406,
+      "cbr_2567": 16.21,
+      "cdr_2567": 9.72,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 19984,
+      "cum_deaths_10yr": 5950,
+      "cum_natural_increase_10yr": 14034,
+      "in_migration_2561": 6447,
+      "out_migration_2561": 10506,
+      "net_migration_2561": -4059,
+      "net_migration_rate_2561": -64.81,
+      "cum_movein_10yr": 58402,
+      "cum_moveout_10yr": 83542,
+      "cum_net_migration_10yr": -25140,
+      "rank_elderly_desc": 26,
+      "rank_oadr_desc": 27,
+      "rank_net_mig_10yr_asc": 10,
+      "rank_natural_asc": 40,
+      "rank_density_desc": 18,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "vienna"
+      ],
+      "age_17_pct": [
+        3.66,
+        4.57,
+        5.95,
+        5.65,
+        9.79,
+        6.9,
+        7.14,
+        7.83,
+        7.92,
+        8.22,
+        7.51,
+        7.03,
+        5.39,
+        4.17,
+        2.87,
+        2.22,
+        3.17
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 5667,
+          "out": 7636,
+          "net": -1969
+        },
+        {
+          "year": 2553,
+          "in": 5338,
+          "out": 7098,
+          "net": -1760
+        },
+        {
+          "year": 2554,
+          "in": 5467,
+          "out": 7286,
+          "net": -1819
+        },
+        {
+          "year": 2555,
+          "in": 5890,
+          "out": 7772,
+          "net": -1882
+        },
+        {
+          "year": 2556,
+          "in": 5773,
+          "out": 7976,
+          "net": -2203
+        },
+        {
+          "year": 2557,
+          "in": 5822,
+          "out": 8278,
+          "net": -2456
+        },
+        {
+          "year": 2558,
+          "in": 5438,
+          "out": 7643,
+          "net": -2205
+        },
+        {
+          "year": 2559,
+          "in": 6717,
+          "out": 8460,
+          "net": -1743
+        },
+        {
+          "year": 2560,
+          "in": 5843,
+          "out": 10887,
+          "net": -5044
+        },
+        {
+          "year": 2561,
+          "in": 6447,
+          "out": 10506,
+          "net": -4059
+        }
+      ]
+    },
+    {
+      "dcode": 1015,
+      "district_th": "ธนบุรี",
+      "district_en": "Thon Buri",
+      "zone_bma": "กรุงธนเหนือ",
+      "pop_total_2567": 97169,
+      "pop_male_2567": 45180,
+      "pop_female_2567": 51989,
+      "households_2567": 65530,
+      "area_km2": 8.551,
+      "pop_density_km2": 11363.5,
+      "pop_0_14": 12579,
+      "pop_15_59": 64447,
+      "pop_60_plus": 20143,
+      "pop_65_plus": 13729,
+      "pct_youth_0_14": 12.95,
+      "pct_working_15_59": 66.32,
+      "pct_elderly_60_plus": 20.73,
+      "pct_elderly_65_plus": 14.13,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 31.26,
+      "oadr_65_to_15_64": 19.37,
+      "aging_index": 160.1,
+      "births_2567": 1403,
+      "deaths_2567": 1261,
+      "natural_increase_2567": 142,
+      "cbr_2567": 14.44,
+      "cdr_2567": 12.98,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 23850,
+      "cum_deaths_10yr": 8649,
+      "cum_natural_increase_10yr": 15201,
+      "in_migration_2561": 4374,
+      "out_migration_2561": 997,
+      "net_migration_2561": 3377,
+      "net_migration_rate_2561": 34.75,
+      "cum_movein_10yr": 49393,
+      "cum_moveout_10yr": 69753,
+      "cum_net_migration_10yr": -20360,
+      "rank_elderly_desc": 15,
+      "rank_oadr_desc": 14,
+      "rank_net_mig_10yr_asc": 17,
+      "rank_natural_asc": 38,
+      "rank_density_desc": 4,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        3.64,
+        4.39,
+        4.92,
+        6.06,
+        7.26,
+        6.78,
+        7.37,
+        7.82,
+        7.48,
+        7.74,
+        7.95,
+        7.87,
+        6.6,
+        5.04,
+        3.21,
+        2.61,
+        3.27
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 6280,
+          "out": 9975,
+          "net": -3695
+        },
+        {
+          "year": 2553,
+          "in": 5297,
+          "out": 8990,
+          "net": -3693
+        },
+        {
+          "year": 2554,
+          "in": 5315,
+          "out": 8852,
+          "net": -3537
+        },
+        {
+          "year": 2555,
+          "in": 5180,
+          "out": 8071,
+          "net": -2891
+        },
+        {
+          "year": 2556,
+          "in": 4896,
+          "out": 8105,
+          "net": -3209
+        },
+        {
+          "year": 2557,
+          "in": 4685,
+          "out": 8140,
+          "net": -3455
+        },
+        {
+          "year": 2558,
+          "in": 4348,
+          "out": 7642,
+          "net": -3294
+        },
+        {
+          "year": 2559,
+          "in": 4521,
+          "out": 7901,
+          "net": -3380
+        },
+        {
+          "year": 2560,
+          "in": 4497,
+          "out": 1080,
+          "net": 3417
+        },
+        {
+          "year": 2561,
+          "in": 4374,
+          "out": 997,
+          "net": 3377
+        }
+      ]
+    },
+    {
+      "dcode": 1016,
+      "district_th": "บางกอกใหญ่",
+      "district_en": "Bangkok Yai",
+      "zone_bma": "กรุงธนเหนือ",
+      "pop_total_2567": 59797,
+      "pop_male_2567": 27759,
+      "pop_female_2567": 32038,
+      "households_2567": 32954,
+      "area_km2": 6.18,
+      "pop_density_km2": 9675.9,
+      "pop_0_14": 7398,
+      "pop_15_59": 39240,
+      "pop_60_plus": 13159,
+      "pop_65_plus": 9114,
+      "pct_youth_0_14": 12.37,
+      "pct_working_15_59": 65.62,
+      "pct_elderly_60_plus": 22.01,
+      "pct_elderly_65_plus": 15.24,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 33.53,
+      "oadr_65_to_15_64": 21.06,
+      "aging_index": 177.9,
+      "births_2567": 136,
+      "deaths_2567": 212,
+      "natural_increase_2567": -76,
+      "cbr_2567": 2.27,
+      "cdr_2567": 3.55,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 6,
+      "cum_deaths_10yr": 6328,
+      "cum_natural_increase_10yr": -6322,
+      "in_migration_2561": 10087,
+      "out_migration_2561": 7760,
+      "net_migration_2561": 2327,
+      "net_migration_rate_2561": 38.91,
+      "cum_movein_10yr": 44862,
+      "cum_moveout_10yr": 46082,
+      "cum_net_migration_10yr": -1220,
+      "rank_elderly_desc": 12,
+      "rank_oadr_desc": 12,
+      "rank_net_mig_10yr_asc": 36,
+      "rank_natural_asc": 27,
+      "rank_density_desc": 7,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        3.57,
+        3.99,
+        4.81,
+        5.87,
+        7.45,
+        6.85,
+        7.08,
+        7.58,
+        7.56,
+        7.36,
+        8.08,
+        7.79,
+        6.76,
+        5.49,
+        3.5,
+        2.93,
+        3.32
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 3852,
+          "out": 4611,
+          "net": -759
+        },
+        {
+          "year": 2553,
+          "in": 3577,
+          "out": 4093,
+          "net": -516
+        },
+        {
+          "year": 2554,
+          "in": 3046,
+          "out": 4083,
+          "net": -1037
+        },
+        {
+          "year": 2555,
+          "in": 3141,
+          "out": 4242,
+          "net": -1101
+        },
+        {
+          "year": 2556,
+          "in": 2974,
+          "out": 3583,
+          "net": -609
+        },
+        {
+          "year": 2557,
+          "in": 2956,
+          "out": 3514,
+          "net": -558
+        },
+        {
+          "year": 2558,
+          "in": 2994,
+          "out": 3212,
+          "net": -218
+        },
+        {
+          "year": 2559,
+          "in": 2486,
+          "out": 3366,
+          "net": -880
+        },
+        {
+          "year": 2560,
+          "in": 9749,
+          "out": 7618,
+          "net": 2131
+        },
+        {
+          "year": 2561,
+          "in": 10087,
+          "out": 7760,
+          "net": 2327
+        }
+      ]
+    },
+    {
+      "dcode": 1017,
+      "district_th": "ห้วยขวาง",
+      "district_en": "Huai Khwang",
+      "zone_bma": "กรุงเทพกลาง",
+      "pop_total_2567": 83958,
+      "pop_male_2567": 37334,
+      "pop_female_2567": 46624,
+      "households_2567": 95001,
+      "area_km2": 15.033,
+      "pop_density_km2": 5584.9,
+      "pop_0_14": 11700,
+      "pop_15_59": 57385,
+      "pop_60_plus": 14873,
+      "pop_65_plus": 10190,
+      "pct_youth_0_14": 13.94,
+      "pct_working_15_59": 68.35,
+      "pct_elderly_60_plus": 17.71,
+      "pct_elderly_65_plus": 12.14,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 25.92,
+      "oadr_65_to_15_64": 16.42,
+      "aging_index": 127.1,
+      "births_2567": 861,
+      "deaths_2567": 753,
+      "natural_increase_2567": 108,
+      "cbr_2567": 10.26,
+      "cdr_2567": 8.97,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 18711,
+      "cum_deaths_10yr": 11363,
+      "cum_natural_increase_10yr": 7348,
+      "in_migration_2561": 5326,
+      "out_migration_2561": 5548,
+      "net_migration_2561": -222,
+      "net_migration_rate_2561": -2.64,
+      "cum_movein_10yr": 54623,
+      "cum_moveout_10yr": 62229,
+      "cum_net_migration_10yr": -7606,
+      "rank_elderly_desc": 27,
+      "rank_oadr_desc": 29,
+      "rank_net_mig_10yr_asc": 31,
+      "rank_natural_asc": 37,
+      "rank_density_desc": 22,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "vienna"
+      ],
+      "age_17_pct": [
+        4.47,
+        4.6,
+        4.86,
+        5.33,
+        6.01,
+        7.15,
+        9.59,
+        10.67,
+        8.61,
+        7.68,
+        6.97,
+        6.34,
+        5.58,
+        4.58,
+        2.93,
+        2.12,
+        2.5
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 5248,
+          "out": 6546,
+          "net": -1298
+        },
+        {
+          "year": 2553,
+          "in": 5178,
+          "out": 6312,
+          "net": -1134
+        },
+        {
+          "year": 2554,
+          "in": 5480,
+          "out": 6099,
+          "net": -619
+        },
+        {
+          "year": 2555,
+          "in": 5408,
+          "out": 6544,
+          "net": -1136
+        },
+        {
+          "year": 2556,
+          "in": 5400,
+          "out": 6103,
+          "net": -703
+        },
+        {
+          "year": 2557,
+          "in": 5799,
+          "out": 6174,
+          "net": -375
+        },
+        {
+          "year": 2558,
+          "in": 5699,
+          "out": 6396,
+          "net": -697
+        },
+        {
+          "year": 2559,
+          "in": 6049,
+          "out": 6943,
+          "net": -894
+        },
+        {
+          "year": 2560,
+          "in": 5036,
+          "out": 5564,
+          "net": -528
+        },
+        {
+          "year": 2561,
+          "in": 5326,
+          "out": 5548,
+          "net": -222
+        }
+      ]
+    },
+    {
+      "dcode": 1018,
+      "district_th": "คลองสาน",
+      "district_en": "Khlong San",
+      "zone_bma": "กรุงธนเหนือ",
+      "pop_total_2567": 63357,
+      "pop_male_2567": 29066,
+      "pop_female_2567": 34291,
+      "households_2567": 42956,
+      "area_km2": 6.051,
+      "pop_density_km2": 10470.5,
+      "pop_0_14": 7922,
+      "pop_15_59": 41450,
+      "pop_60_plus": 13985,
+      "pop_65_plus": 9554,
+      "pct_youth_0_14": 12.5,
+      "pct_working_15_59": 65.42,
+      "pct_elderly_60_plus": 22.07,
+      "pct_elderly_65_plus": 15.08,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 33.74,
+      "oadr_65_to_15_64": 20.82,
+      "aging_index": 176.5,
+      "births_2567": 776,
+      "deaths_2567": 1105,
+      "natural_increase_2567": -329,
+      "cbr_2567": 12.25,
+      "cdr_2567": 17.44,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 27508,
+      "cum_deaths_10yr": 6271,
+      "cum_natural_increase_10yr": 21237,
+      "in_migration_2561": 2593,
+      "out_migration_2561": 11486,
+      "net_migration_2561": -8893,
+      "net_migration_rate_2561": -140.36,
+      "cum_movein_10yr": 46833,
+      "cum_moveout_10yr": 71973,
+      "cum_net_migration_10yr": -25140,
+      "rank_elderly_desc": 11,
+      "rank_oadr_desc": 11,
+      "rank_net_mig_10yr_asc": 10,
+      "rank_natural_asc": 17,
+      "rank_density_desc": 5,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        3.58,
+        4.21,
+        4.72,
+        5.81,
+        6.91,
+        6.99,
+        7.25,
+        7.89,
+        7.43,
+        7.49,
+        7.83,
+        7.8,
+        6.99,
+        5.66,
+        3.45,
+        2.69,
+        3.29
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 4212,
+          "out": 7528,
+          "net": -3316
+        },
+        {
+          "year": 2553,
+          "in": 3802,
+          "out": 6237,
+          "net": -2435
+        },
+        {
+          "year": 2554,
+          "in": 4154,
+          "out": 6673,
+          "net": -2519
+        },
+        {
+          "year": 2555,
+          "in": 3562,
+          "out": 5865,
+          "net": -2303
+        },
+        {
+          "year": 2556,
+          "in": 3540,
+          "out": 6202,
+          "net": -2662
+        },
+        {
+          "year": 2557,
+          "in": 3410,
+          "out": 6134,
+          "net": -2724
+        },
+        {
+          "year": 2558,
+          "in": 15956,
+          "out": 5508,
+          "net": 10448
+        },
+        {
+          "year": 2559,
+          "in": 2959,
+          "out": 5304,
+          "net": -2345
+        },
+        {
+          "year": 2560,
+          "in": 2645,
+          "out": 11036,
+          "net": -8391
+        },
+        {
+          "year": 2561,
+          "in": 2593,
+          "out": 11486,
+          "net": -8893
+        }
+      ]
+    },
+    {
+      "dcode": 1019,
+      "district_th": "ตลิ่งชัน",
+      "district_en": "Taling Chan",
+      "zone_bma": "กรุงธนเหนือ",
+      "pop_total_2567": 100887,
+      "pop_male_2567": 46929,
+      "pop_female_2567": 53958,
+      "households_2567": 45173,
+      "area_km2": 29.479,
+      "pop_density_km2": 3422.3,
+      "pop_0_14": 13860,
+      "pop_15_59": 66877,
+      "pop_60_plus": 20150,
+      "pop_65_plus": 13363,
+      "pct_youth_0_14": 13.74,
+      "pct_working_15_59": 66.29,
+      "pct_elderly_60_plus": 19.97,
+      "pct_elderly_65_plus": 13.25,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 30.13,
+      "oadr_65_to_15_64": 18.14,
+      "aging_index": 145.4,
+      "births_2567": 62,
+      "deaths_2567": 445,
+      "natural_increase_2567": -383,
+      "cbr_2567": 0.61,
+      "cdr_2567": 4.41,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 19,
+      "cum_deaths_10yr": 5054,
+      "cum_natural_increase_10yr": -5035,
+      "in_migration_2561": 4644,
+      "out_migration_2561": 10576,
+      "net_migration_2561": -5932,
+      "net_migration_rate_2561": -58.8,
+      "cum_movein_10yr": 54217,
+      "cum_moveout_10yr": 63604,
+      "cum_net_migration_10yr": -9387,
+      "rank_elderly_desc": 18,
+      "rank_oadr_desc": 18,
+      "rank_net_mig_10yr_asc": 29,
+      "rank_natural_asc": 15,
+      "rank_density_desc": 43,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        4.03,
+        4.72,
+        4.99,
+        5.96,
+        6.98,
+        6.71,
+        7.01,
+        7.85,
+        7.59,
+        8.1,
+        8.37,
+        7.72,
+        6.73,
+        5.01,
+        3.22,
+        2.42,
+        2.59
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 6378,
+          "out": 6178,
+          "net": 200
+        },
+        {
+          "year": 2553,
+          "in": 5788,
+          "out": 5401,
+          "net": 387
+        },
+        {
+          "year": 2554,
+          "in": 6497,
+          "out": 5712,
+          "net": 785
+        },
+        {
+          "year": 2555,
+          "in": 5522,
+          "out": 5191,
+          "net": 331
+        },
+        {
+          "year": 2556,
+          "in": 5224,
+          "out": 4957,
+          "net": 267
+        },
+        {
+          "year": 2557,
+          "in": 5200,
+          "out": 4903,
+          "net": 297
+        },
+        {
+          "year": 2558,
+          "in": 5045,
+          "out": 4674,
+          "net": 371
+        },
+        {
+          "year": 2559,
+          "in": 4855,
+          "out": 4413,
+          "net": 442
+        },
+        {
+          "year": 2560,
+          "in": 5064,
+          "out": 11599,
+          "net": -6535
+        },
+        {
+          "year": 2561,
+          "in": 4644,
+          "out": 10576,
+          "net": -5932
+        }
+      ]
+    },
+    {
+      "dcode": 1020,
+      "district_th": "บางกอกน้อย",
+      "district_en": "Bangkok Noi",
+      "zone_bma": "กรุงธนเหนือ",
+      "pop_total_2567": 97659,
+      "pop_male_2567": 44684,
+      "pop_female_2567": 52975,
+      "households_2567": 55591,
+      "area_km2": 11.944,
+      "pop_density_km2": 8176.4,
+      "pop_0_14": 11247,
+      "pop_15_59": 63840,
+      "pop_60_plus": 22572,
+      "pop_65_plus": 15547,
+      "pct_youth_0_14": 11.52,
+      "pct_working_15_59": 65.37,
+      "pct_elderly_60_plus": 23.11,
+      "pct_elderly_65_plus": 15.92,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 35.36,
+      "oadr_65_to_15_64": 21.94,
+      "aging_index": 200.7,
+      "births_2567": 4330,
+      "deaths_2567": 3027,
+      "natural_increase_2567": 1303,
+      "cbr_2567": 44.34,
+      "cdr_2567": 31.0,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 94795,
+      "cum_deaths_10yr": 15917,
+      "cum_natural_increase_10yr": 78878,
+      "in_migration_2561": 13396,
+      "out_migration_2561": 7914,
+      "net_migration_2561": 5482,
+      "net_migration_rate_2561": 56.13,
+      "cum_movein_10yr": 72073,
+      "cum_moveout_10yr": 127712,
+      "cum_net_migration_10yr": -55639,
+      "rank_elderly_desc": 6,
+      "rank_oadr_desc": 7,
+      "rank_net_mig_10yr_asc": 3,
+      "rank_natural_asc": 46,
+      "rank_density_desc": 9,
+      "is_hospital_hub": true,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "vienna",
+        "toyama"
+      ],
+      "age_17_pct": [
+        3.31,
+        3.82,
+        4.39,
+        5.54,
+        7.56,
+        6.89,
+        6.83,
+        7.29,
+        7.3,
+        7.63,
+        8.1,
+        8.23,
+        7.19,
+        5.43,
+        3.55,
+        2.91,
+        4.02
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 7350,
+          "out": 13673,
+          "net": -6323
+        },
+        {
+          "year": 2553,
+          "in": 6144,
+          "out": 12302,
+          "net": -6158
+        },
+        {
+          "year": 2554,
+          "in": 5877,
+          "out": 11912,
+          "net": -6035
+        },
+        {
+          "year": 2555,
+          "in": 5294,
+          "out": 11083,
+          "net": -5789
+        },
+        {
+          "year": 2556,
+          "in": 5906,
+          "out": 15897,
+          "net": -9991
+        },
+        {
+          "year": 2557,
+          "in": 5717,
+          "out": 15747,
+          "net": -10030
+        },
+        {
+          "year": 2558,
+          "in": 5377,
+          "out": 15834,
+          "net": -10457
+        },
+        {
+          "year": 2559,
+          "in": 4505,
+          "out": 14251,
+          "net": -9746
+        },
+        {
+          "year": 2560,
+          "in": 12507,
+          "out": 9099,
+          "net": 3408
+        },
+        {
+          "year": 2561,
+          "in": 13396,
+          "out": 7914,
+          "net": 5482
+        }
+      ]
+    },
+    {
+      "dcode": 1021,
+      "district_th": "บางขุนเทียน",
+      "district_en": "Bang Khun Thian",
+      "zone_bma": "กรุงธนใต้",
+      "pop_total_2567": 185595,
+      "pop_male_2567": 87025,
+      "pop_female_2567": 98570,
+      "households_2567": 95111,
+      "area_km2": 120.687,
+      "pop_density_km2": 1537.8,
+      "pop_0_14": 35515,
+      "pop_15_59": 127563,
+      "pop_60_plus": 22517,
+      "pop_65_plus": 13989,
+      "pct_youth_0_14": 19.14,
+      "pct_working_15_59": 68.73,
+      "pct_elderly_60_plus": 12.13,
+      "pct_elderly_65_plus": 7.54,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 17.65,
+      "oadr_65_to_15_64": 10.28,
+      "aging_index": 63.4,
+      "births_2567": 547,
+      "deaths_2567": 982,
+      "natural_increase_2567": -435,
+      "cbr_2567": 2.95,
+      "cdr_2567": 5.29,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 15387,
+      "cum_deaths_10yr": 6792,
+      "cum_natural_increase_10yr": 8595,
+      "in_migration_2561": 5293,
+      "out_migration_2561": 6553,
+      "net_migration_2561": -1260,
+      "net_migration_rate_2561": -6.79,
+      "cum_movein_10yr": 124812,
+      "cum_moveout_10yr": 98138,
+      "cum_net_migration_10yr": 26674,
+      "rank_elderly_desc": 46,
+      "rank_oadr_desc": 46,
+      "rank_net_mig_10yr_asc": 47,
+      "rank_natural_asc": 11,
+      "rank_density_desc": 48,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "ห้องคลอดร้าง",
+        "ชานเมืองโตแต่ไม่ครบ"
+      ],
+      "matched_case_ids": [
+        "punggol",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        5.76,
+        6.42,
+        6.96,
+        7.15,
+        7.12,
+        6.6,
+        7.68,
+        8.98,
+        8.77,
+        8.48,
+        7.76,
+        6.19,
+        4.59,
+        3.14,
+        1.77,
+        1.32,
+        1.3
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 14546,
+          "out": 9939,
+          "net": 4607
+        },
+        {
+          "year": 2553,
+          "in": 16245,
+          "out": 11869,
+          "net": 4376
+        },
+        {
+          "year": 2554,
+          "in": 16665,
+          "out": 11591,
+          "net": 5074
+        },
+        {
+          "year": 2555,
+          "in": 13912,
+          "out": 10680,
+          "net": 3232
+        },
+        {
+          "year": 2556,
+          "in": 13611,
+          "out": 10530,
+          "net": 3081
+        },
+        {
+          "year": 2557,
+          "in": 13274,
+          "out": 10476,
+          "net": 2798
+        },
+        {
+          "year": 2558,
+          "in": 12968,
+          "out": 10046,
+          "net": 2922
+        },
+        {
+          "year": 2559,
+          "in": 12693,
+          "out": 10256,
+          "net": 2437
+        },
+        {
+          "year": 2560,
+          "in": 5605,
+          "out": 6198,
+          "net": -593
+        },
+        {
+          "year": 2561,
+          "in": 5293,
+          "out": 6553,
+          "net": -1260
+        }
+      ]
+    },
+    {
+      "dcode": 1022,
+      "district_th": "ภาษีเจริญ",
+      "district_en": "Phasi Charoen",
+      "zone_bma": "กรุงธนใต้",
+      "pop_total_2567": 121716,
+      "pop_male_2567": 56096,
+      "pop_female_2567": 65620,
+      "households_2567": 69711,
+      "area_km2": 17.834,
+      "pop_density_km2": 6824.9,
+      "pop_0_14": 17679,
+      "pop_15_59": 81532,
+      "pop_60_plus": 22505,
+      "pop_65_plus": 15099,
+      "pct_youth_0_14": 14.52,
+      "pct_working_15_59": 66.99,
+      "pct_elderly_60_plus": 18.49,
+      "pct_elderly_65_plus": 12.41,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 27.6,
+      "oadr_65_to_15_64": 16.98,
+      "aging_index": 127.3,
+      "births_2567": 799,
+      "deaths_2567": 783,
+      "natural_increase_2567": 16,
+      "cbr_2567": 6.56,
+      "cdr_2567": 6.43,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 20804,
+      "cum_deaths_10yr": 11000,
+      "cum_natural_increase_10yr": 9804,
+      "in_migration_2561": 5450,
+      "out_migration_2561": 5686,
+      "net_migration_2561": -236,
+      "net_migration_rate_2561": -1.94,
+      "cum_movein_10yr": 69690,
+      "cum_moveout_10yr": 84943,
+      "cum_net_migration_10yr": -15253,
+      "rank_elderly_desc": 25,
+      "rank_oadr_desc": 25,
+      "rank_net_mig_10yr_asc": 22,
+      "rank_natural_asc": 34,
+      "rank_density_desc": 17,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "vienna",
+        "toyama"
+      ],
+      "age_17_pct": [
+        4.4,
+        4.88,
+        5.24,
+        5.98,
+        7.17,
+        6.95,
+        7.39,
+        8.37,
+        7.82,
+        7.82,
+        8.11,
+        7.37,
+        6.08,
+        4.56,
+        3.0,
+        2.35,
+        2.5
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 9164,
+          "out": 10295,
+          "net": -1131
+        },
+        {
+          "year": 2553,
+          "in": 7597,
+          "out": 9449,
+          "net": -1852
+        },
+        {
+          "year": 2554,
+          "in": 8356,
+          "out": 9650,
+          "net": -1294
+        },
+        {
+          "year": 2555,
+          "in": 7142,
+          "out": 8875,
+          "net": -1733
+        },
+        {
+          "year": 2556,
+          "in": 6795,
+          "out": 8741,
+          "net": -1946
+        },
+        {
+          "year": 2557,
+          "in": 7173,
+          "out": 9246,
+          "net": -2073
+        },
+        {
+          "year": 2558,
+          "in": 6209,
+          "out": 8749,
+          "net": -2540
+        },
+        {
+          "year": 2559,
+          "in": 6107,
+          "out": 8452,
+          "net": -2345
+        },
+        {
+          "year": 2560,
+          "in": 5697,
+          "out": 5800,
+          "net": -103
+        },
+        {
+          "year": 2561,
+          "in": 5450,
+          "out": 5686,
+          "net": -236
+        }
+      ]
+    },
+    {
+      "dcode": 1023,
+      "district_th": "หนองแขม",
+      "district_en": "Nong Khaem",
+      "zone_bma": "กรุงธนใต้",
+      "pop_total_2567": 154956,
+      "pop_male_2567": 71814,
+      "pop_female_2567": 83142,
+      "households_2567": 66262,
+      "area_km2": 35.825,
+      "pop_density_km2": 4325.4,
+      "pop_0_14": 26652,
+      "pop_15_59": 106910,
+      "pop_60_plus": 21394,
+      "pop_65_plus": 13543,
+      "pct_youth_0_14": 17.2,
+      "pct_working_15_59": 68.99,
+      "pct_elderly_60_plus": 13.81,
+      "pct_elderly_65_plus": 8.74,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 20.01,
+      "oadr_65_to_15_64": 11.8,
+      "aging_index": 80.3,
+      "births_2567": 469,
+      "deaths_2567": 864,
+      "natural_increase_2567": -395,
+      "cbr_2567": 3.03,
+      "cdr_2567": 5.58,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 5521,
+      "cum_deaths_10yr": 5910,
+      "cum_natural_increase_10yr": -389,
+      "in_migration_2561": 8835,
+      "out_migration_2561": 6931,
+      "net_migration_2561": 1904,
+      "net_migration_rate_2561": 12.29,
+      "cum_movein_10yr": 108119,
+      "cum_moveout_10yr": 87703,
+      "cum_net_migration_10yr": 20416,
+      "rank_elderly_desc": 43,
+      "rank_oadr_desc": 42,
+      "rank_net_mig_10yr_asc": 44,
+      "rank_natural_asc": 14,
+      "rank_density_desc": 37,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "ห้องคลอดร้าง",
+        "ชานเมืองโตแต่ไม่ครบ"
+      ],
+      "matched_case_ids": [
+        "punggol",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        5.1,
+        5.86,
+        6.24,
+        6.74,
+        7.28,
+        6.71,
+        7.29,
+        8.57,
+        8.66,
+        8.65,
+        8.22,
+        6.88,
+        5.07,
+        3.55,
+        2.13,
+        1.6,
+        1.46
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 13146,
+          "out": 9564,
+          "net": 3582
+        },
+        {
+          "year": 2553,
+          "in": 12321,
+          "out": 9528,
+          "net": 2793
+        },
+        {
+          "year": 2554,
+          "in": 12791,
+          "out": 9685,
+          "net": 3106
+        },
+        {
+          "year": 2555,
+          "in": 11300,
+          "out": 9322,
+          "net": 1978
+        },
+        {
+          "year": 2556,
+          "in": 10798,
+          "out": 9157,
+          "net": 1641
+        },
+        {
+          "year": 2557,
+          "in": 10729,
+          "out": 9296,
+          "net": 1433
+        },
+        {
+          "year": 2558,
+          "in": 9852,
+          "out": 8407,
+          "net": 1445
+        },
+        {
+          "year": 2559,
+          "in": 9588,
+          "out": 8410,
+          "net": 1178
+        },
+        {
+          "year": 2560,
+          "in": 8759,
+          "out": 7403,
+          "net": 1356
+        },
+        {
+          "year": 2561,
+          "in": 8835,
+          "out": 6931,
+          "net": 1904
+        }
+      ]
+    },
+    {
+      "dcode": 1024,
+      "district_th": "ราษฎร์บูรณะ",
+      "district_en": "Rat Burana",
+      "zone_bma": "กรุงธนใต้",
+      "pop_total_2567": 74584,
+      "pop_male_2567": 39732,
+      "pop_female_2567": 34852,
+      "households_2567": 39190,
+      "area_km2": 15.782,
+      "pop_density_km2": 4725.9,
+      "pop_0_14": 11700,
+      "pop_15_59": 49783,
+      "pop_60_plus": 13101,
+      "pop_65_plus": 8778,
+      "pct_youth_0_14": 15.69,
+      "pct_working_15_59": 66.75,
+      "pct_elderly_60_plus": 17.57,
+      "pct_elderly_65_plus": 11.77,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 26.32,
+      "oadr_65_to_15_64": 16.22,
+      "aging_index": 112.0,
+      "births_2567": 611,
+      "deaths_2567": 1012,
+      "natural_increase_2567": -401,
+      "cbr_2567": 8.19,
+      "cdr_2567": 13.57,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 13220,
+      "cum_deaths_10yr": 6722,
+      "cum_natural_increase_10yr": 6498,
+      "in_migration_2561": 4038,
+      "out_migration_2561": 14121,
+      "net_migration_2561": -10083,
+      "net_migration_rate_2561": -135.19,
+      "cum_movein_10yr": 43962,
+      "cum_moveout_10yr": 79755,
+      "cum_net_migration_10yr": -35793,
+      "rank_elderly_desc": 29,
+      "rank_oadr_desc": 26,
+      "rank_net_mig_10yr_asc": 5,
+      "rank_natural_asc": 13,
+      "rank_density_desc": 29,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "vienna",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        4.51,
+        5.2,
+        5.97,
+        6.6,
+        7.09,
+        6.64,
+        7.08,
+        7.91,
+        8.09,
+        8.26,
+        7.95,
+        7.13,
+        5.8,
+        4.42,
+        2.87,
+        2.13,
+        2.35
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 5794,
+          "out": 7779,
+          "net": -1985
+        },
+        {
+          "year": 2553,
+          "in": 4679,
+          "out": 6662,
+          "net": -1983
+        },
+        {
+          "year": 2554,
+          "in": 4493,
+          "out": 6451,
+          "net": -1958
+        },
+        {
+          "year": 2555,
+          "in": 4228,
+          "out": 6310,
+          "net": -2082
+        },
+        {
+          "year": 2556,
+          "in": 4253,
+          "out": 5908,
+          "net": -1655
+        },
+        {
+          "year": 2557,
+          "in": 4345,
+          "out": 6043,
+          "net": -1698
+        },
+        {
+          "year": 2558,
+          "in": 4077,
+          "out": 5601,
+          "net": -1524
+        },
+        {
+          "year": 2559,
+          "in": 4031,
+          "out": 5561,
+          "net": -1530
+        },
+        {
+          "year": 2560,
+          "in": 4024,
+          "out": 15319,
+          "net": -11295
+        },
+        {
+          "year": 2561,
+          "in": 4038,
+          "out": 14121,
+          "net": -10083
+        }
+      ]
+    },
+    {
+      "dcode": 1025,
+      "district_th": "บางพลัด",
+      "district_en": "Bang Phlat",
+      "zone_bma": "กรุงธนเหนือ",
+      "pop_total_2567": 86571,
+      "pop_male_2567": 39053,
+      "pop_female_2567": 47518,
+      "households_2567": 60745,
+      "area_km2": 11.333,
+      "pop_density_km2": 7638.8,
+      "pop_0_14": 10150,
+      "pop_15_59": 56510,
+      "pop_60_plus": 19911,
+      "pop_65_plus": 13934,
+      "pct_youth_0_14": 11.72,
+      "pct_working_15_59": 65.28,
+      "pct_elderly_60_plus": 23.0,
+      "pct_elderly_65_plus": 16.1,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 35.23,
+      "oadr_65_to_15_64": 22.3,
+      "aging_index": 196.2,
+      "births_2567": 372,
+      "deaths_2567": 367,
+      "natural_increase_2567": 5,
+      "cbr_2567": 4.3,
+      "cdr_2567": 4.24,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 9835,
+      "cum_deaths_10yr": 4917,
+      "cum_natural_increase_10yr": 4918,
+      "in_migration_2561": 4030,
+      "out_migration_2561": 5388,
+      "net_migration_2561": -1358,
+      "net_migration_rate_2561": -15.69,
+      "cum_movein_10yr": 46363,
+      "cum_moveout_10yr": 61220,
+      "cum_net_migration_10yr": -14857,
+      "rank_elderly_desc": 7,
+      "rank_oadr_desc": 8,
+      "rank_net_mig_10yr_asc": 23,
+      "rank_natural_asc": 31,
+      "rank_density_desc": 10,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        3.68,
+        3.83,
+        4.22,
+        5.41,
+        6.68,
+        6.61,
+        7.28,
+        8.05,
+        7.68,
+        7.81,
+        8.04,
+        7.7,
+        6.9,
+        5.51,
+        3.93,
+        3.0,
+        3.65
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 5551,
+          "out": 6789,
+          "net": -1238
+        },
+        {
+          "year": 2553,
+          "in": 5537,
+          "out": 6648,
+          "net": -1111
+        },
+        {
+          "year": 2554,
+          "in": 6232,
+          "out": 7060,
+          "net": -828
+        },
+        {
+          "year": 2555,
+          "in": 4935,
+          "out": 6352,
+          "net": -1417
+        },
+        {
+          "year": 2556,
+          "in": 4639,
+          "out": 6001,
+          "net": -1362
+        },
+        {
+          "year": 2557,
+          "in": 4090,
+          "out": 5848,
+          "net": -1758
+        },
+        {
+          "year": 2558,
+          "in": 3983,
+          "out": 5771,
+          "net": -1788
+        },
+        {
+          "year": 2559,
+          "in": 3736,
+          "out": 5816,
+          "net": -2080
+        },
+        {
+          "year": 2560,
+          "in": 3630,
+          "out": 5547,
+          "net": -1917
+        },
+        {
+          "year": 2561,
+          "in": 4030,
+          "out": 5388,
+          "net": -1358
+        }
+      ]
+    },
+    {
+      "dcode": 1026,
+      "district_th": "ดินแดง",
+      "district_en": "Din Daeng",
+      "zone_bma": "กรุงเทพกลาง",
+      "pop_total_2567": 110780,
+      "pop_male_2567": 50731,
+      "pop_female_2567": 60049,
+      "households_2567": 65046,
+      "area_km2": 8.354,
+      "pop_density_km2": 13260.7,
+      "pop_0_14": 15127,
+      "pop_15_59": 73501,
+      "pop_60_plus": 22152,
+      "pop_65_plus": 15029,
+      "pct_youth_0_14": 13.65,
+      "pct_working_15_59": 66.35,
+      "pct_elderly_60_plus": 20.0,
+      "pct_elderly_65_plus": 13.57,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 30.14,
+      "oadr_65_to_15_64": 18.64,
+      "aging_index": 146.4,
+      "births_2567": 13,
+      "deaths_2567": 314,
+      "natural_increase_2567": -301,
+      "cbr_2567": 0.12,
+      "cdr_2567": 2.83,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 13,
+      "cum_deaths_10yr": 5607,
+      "cum_natural_increase_10yr": -5594,
+      "in_migration_2561": 5943,
+      "out_migration_2561": 3341,
+      "net_migration_2561": 2602,
+      "net_migration_rate_2561": 23.49,
+      "cum_movein_10yr": 63812,
+      "cum_moveout_10yr": 66213,
+      "cum_net_migration_10yr": -2401,
+      "rank_elderly_desc": 17,
+      "rank_oadr_desc": 17,
+      "rank_net_mig_10yr_asc": 35,
+      "rank_natural_asc": 19,
+      "rank_density_desc": 3,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        3.73,
+        4.58,
+        5.34,
+        6.4,
+        7.1,
+        6.59,
+        7.17,
+        7.73,
+        7.63,
+        7.8,
+        8.15,
+        7.77,
+        6.43,
+        5.06,
+        3.27,
+        2.41,
+        2.82
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 7985,
+          "out": 9142,
+          "net": -1157
+        },
+        {
+          "year": 2553,
+          "in": 7269,
+          "out": 8418,
+          "net": -1149
+        },
+        {
+          "year": 2554,
+          "in": 6430,
+          "out": 7806,
+          "net": -1376
+        },
+        {
+          "year": 2555,
+          "in": 6480,
+          "out": 7407,
+          "net": -927
+        },
+        {
+          "year": 2556,
+          "in": 6812,
+          "out": 7146,
+          "net": -334
+        },
+        {
+          "year": 2557,
+          "in": 6034,
+          "out": 6824,
+          "net": -790
+        },
+        {
+          "year": 2558,
+          "in": 6027,
+          "out": 6587,
+          "net": -560
+        },
+        {
+          "year": 2559,
+          "in": 5378,
+          "out": 6152,
+          "net": -774
+        },
+        {
+          "year": 2560,
+          "in": 5454,
+          "out": 3390,
+          "net": 2064
+        },
+        {
+          "year": 2561,
+          "in": 5943,
+          "out": 3341,
+          "net": 2602
+        }
+      ]
+    },
+    {
+      "dcode": 1027,
+      "district_th": "บึงกุ่ม",
+      "district_en": "Bueng Kum",
+      "zone_bma": "กรุงเทพตะวันออก",
+      "pop_total_2567": 136108,
+      "pop_male_2567": 61733,
+      "pop_female_2567": 74375,
+      "households_2567": 77441,
+      "area_km2": 24.311,
+      "pop_density_km2": 5598.6,
+      "pop_0_14": 20542,
+      "pop_15_59": 93587,
+      "pop_60_plus": 21979,
+      "pop_65_plus": 14201,
+      "pct_youth_0_14": 15.09,
+      "pct_working_15_59": 68.76,
+      "pct_elderly_60_plus": 16.15,
+      "pct_elderly_65_plus": 10.43,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 23.49,
+      "oadr_65_to_15_64": 14.01,
+      "aging_index": 107.0,
+      "births_2567": 514,
+      "deaths_2567": 558,
+      "natural_increase_2567": -44,
+      "cbr_2567": 3.78,
+      "cdr_2567": 4.1,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 3917,
+      "cum_deaths_10yr": 6430,
+      "cum_natural_increase_10yr": -2513,
+      "in_migration_2561": 7892,
+      "out_migration_2561": 7000,
+      "net_migration_2561": 892,
+      "net_migration_rate_2561": 6.55,
+      "cum_movein_10yr": 91982,
+      "cum_moveout_10yr": 89054,
+      "cum_net_migration_10yr": 2928,
+      "rank_elderly_desc": 34,
+      "rank_oadr_desc": 36,
+      "rank_net_mig_10yr_asc": 40,
+      "rank_natural_asc": 30,
+      "rank_density_desc": 21,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "ห้องคลอดร้าง",
+        "ชานเมืองโตแต่ไม่ครบ"
+      ],
+      "matched_case_ids": [
+        "punggol",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        4.3,
+        5.08,
+        5.71,
+        6.22,
+        6.86,
+        6.23,
+        7.21,
+        8.76,
+        8.89,
+        8.85,
+        8.51,
+        7.23,
+        5.71,
+        4.16,
+        2.6,
+        1.79,
+        1.88
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 11546,
+          "out": 10781,
+          "net": 765
+        },
+        {
+          "year": 2553,
+          "in": 9854,
+          "out": 9884,
+          "net": -30
+        },
+        {
+          "year": 2554,
+          "in": 9546,
+          "out": 9850,
+          "net": -304
+        },
+        {
+          "year": 2555,
+          "in": 9354,
+          "out": 9524,
+          "net": -170
+        },
+        {
+          "year": 2556,
+          "in": 9382,
+          "out": 9120,
+          "net": 262
+        },
+        {
+          "year": 2557,
+          "in": 8863,
+          "out": 8985,
+          "net": -122
+        },
+        {
+          "year": 2558,
+          "in": 8844,
+          "out": 9379,
+          "net": -535
+        },
+        {
+          "year": 2559,
+          "in": 8579,
+          "out": 8462,
+          "net": 117
+        },
+        {
+          "year": 2560,
+          "in": 8122,
+          "out": 6069,
+          "net": 2053
+        },
+        {
+          "year": 2561,
+          "in": 7892,
+          "out": 7000,
+          "net": 892
+        }
+      ]
+    },
+    {
+      "dcode": 1028,
+      "district_th": "สาทร",
+      "district_en": "Sathon",
+      "zone_bma": "กรุงเทพใต้",
+      "pop_total_2567": 70320,
+      "pop_male_2567": 33209,
+      "pop_female_2567": 37111,
+      "households_2567": 45256,
+      "area_km2": 9.326,
+      "pop_density_km2": 7540.2,
+      "pop_0_14": 9097,
+      "pop_15_59": 45177,
+      "pop_60_plus": 16046,
+      "pop_65_plus": 10970,
+      "pct_youth_0_14": 12.94,
+      "pct_working_15_59": 64.24,
+      "pct_elderly_60_plus": 22.82,
+      "pct_elderly_65_plus": 15.6,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 35.52,
+      "oadr_65_to_15_64": 21.83,
+      "aging_index": 176.4,
+      "births_2567": 174,
+      "deaths_2567": 371,
+      "natural_increase_2567": -197,
+      "cbr_2567": 2.47,
+      "cdr_2567": 5.28,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 3639,
+      "cum_deaths_10yr": 13421,
+      "cum_natural_increase_10yr": -9782,
+      "in_migration_2561": 3171,
+      "out_migration_2561": 7056,
+      "net_migration_2561": -3885,
+      "net_migration_rate_2561": -55.25,
+      "cum_movein_10yr": 36321,
+      "cum_moveout_10yr": 52000,
+      "cum_net_migration_10yr": -15679,
+      "rank_elderly_desc": 8,
+      "rank_oadr_desc": 6,
+      "rank_net_mig_10yr_asc": 19,
+      "rank_natural_asc": 22,
+      "rank_density_desc": 11,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        3.58,
+        4.26,
+        5.1,
+        5.87,
+        6.65,
+        6.72,
+        7.0,
+        7.59,
+        7.23,
+        7.41,
+        7.76,
+        8.01,
+        7.22,
+        5.73,
+        3.41,
+        2.79,
+        3.67
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 5415,
+          "out": 6248,
+          "net": -833
+        },
+        {
+          "year": 2553,
+          "in": 4229,
+          "out": 5034,
+          "net": -805
+        },
+        {
+          "year": 2554,
+          "in": 3595,
+          "out": 4615,
+          "net": -1020
+        },
+        {
+          "year": 2555,
+          "in": 3330,
+          "out": 4446,
+          "net": -1116
+        },
+        {
+          "year": 2556,
+          "in": 3551,
+          "out": 4484,
+          "net": -933
+        },
+        {
+          "year": 2557,
+          "in": 2976,
+          "out": 4335,
+          "net": -1359
+        },
+        {
+          "year": 2558,
+          "in": 3471,
+          "out": 4178,
+          "net": -707
+        },
+        {
+          "year": 2559,
+          "in": 3370,
+          "out": 4270,
+          "net": -900
+        },
+        {
+          "year": 2560,
+          "in": 3213,
+          "out": 7334,
+          "net": -4121
+        },
+        {
+          "year": 2561,
+          "in": 3171,
+          "out": 7056,
+          "net": -3885
+        }
+      ]
+    },
+    {
+      "dcode": 1029,
+      "district_th": "บางซื่อ",
+      "district_en": "Bang Sue",
+      "zone_bma": "กรุงเทพเหนือ",
+      "pop_total_2567": 117506,
+      "pop_male_2567": 54023,
+      "pop_female_2567": 63483,
+      "households_2567": 78559,
+      "area_km2": 11.545,
+      "pop_density_km2": 10178.1,
+      "pop_0_14": 14898,
+      "pop_15_59": 76262,
+      "pop_60_plus": 26346,
+      "pop_65_plus": 18326,
+      "pct_youth_0_14": 12.68,
+      "pct_working_15_59": 64.9,
+      "pct_elderly_60_plus": 22.42,
+      "pct_elderly_65_plus": 15.6,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 34.55,
+      "oadr_65_to_15_64": 21.74,
+      "aging_index": 176.8,
+      "births_2567": 241,
+      "deaths_2567": 723,
+      "natural_increase_2567": -482,
+      "cbr_2567": 2.05,
+      "cdr_2567": 6.15,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 10209,
+      "cum_deaths_10yr": 7040,
+      "cum_natural_increase_10yr": 3169,
+      "in_migration_2561": 6492,
+      "out_migration_2561": 10118,
+      "net_migration_2561": -3626,
+      "net_migration_rate_2561": -30.86,
+      "cum_movein_10yr": 65160,
+      "cum_moveout_10yr": 89668,
+      "cum_net_migration_10yr": -24508,
+      "rank_elderly_desc": 10,
+      "rank_oadr_desc": 9,
+      "rank_net_mig_10yr_asc": 12,
+      "rank_natural_asc": 8,
+      "rank_density_desc": 6,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        3.49,
+        4.26,
+        4.93,
+        5.63,
+        6.54,
+        6.7,
+        7.31,
+        7.67,
+        7.36,
+        7.61,
+        8.1,
+        7.99,
+        6.83,
+        5.35,
+        3.63,
+        2.9,
+        3.72
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 9455,
+          "out": 13010,
+          "net": -3555
+        },
+        {
+          "year": 2553,
+          "in": 7398,
+          "out": 11429,
+          "net": -4031
+        },
+        {
+          "year": 2554,
+          "in": 6816,
+          "out": 9488,
+          "net": -2672
+        },
+        {
+          "year": 2555,
+          "in": 5932,
+          "out": 8562,
+          "net": -2630
+        },
+        {
+          "year": 2556,
+          "in": 5764,
+          "out": 7148,
+          "net": -1384
+        },
+        {
+          "year": 2557,
+          "in": 5893,
+          "out": 7000,
+          "net": -1107
+        },
+        {
+          "year": 2558,
+          "in": 5686,
+          "out": 6502,
+          "net": -816
+        },
+        {
+          "year": 2559,
+          "in": 5510,
+          "out": 6296,
+          "net": -786
+        },
+        {
+          "year": 2560,
+          "in": 6214,
+          "out": 10115,
+          "net": -3901
+        },
+        {
+          "year": 2561,
+          "in": 6492,
+          "out": 10118,
+          "net": -3626
+        }
+      ]
+    },
+    {
+      "dcode": 1030,
+      "district_th": "จตุจักร",
+      "district_en": "Chatuchak",
+      "zone_bma": "กรุงเทพเหนือ",
+      "pop_total_2567": 154500,
+      "pop_male_2567": 70502,
+      "pop_female_2567": 83998,
+      "households_2567": 140621,
+      "area_km2": 32.908,
+      "pop_density_km2": 4694.9,
+      "pop_0_14": 20125,
+      "pop_15_59": 103216,
+      "pop_60_plus": 31159,
+      "pop_65_plus": 21799,
+      "pct_youth_0_14": 13.03,
+      "pct_working_15_59": 66.81,
+      "pct_elderly_60_plus": 20.17,
+      "pct_elderly_65_plus": 14.11,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 30.19,
+      "oadr_65_to_15_64": 19.36,
+      "aging_index": 154.8,
+      "births_2567": 927,
+      "deaths_2567": 754,
+      "natural_increase_2567": 173,
+      "cbr_2567": 6.0,
+      "cdr_2567": 4.88,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 14234,
+      "cum_deaths_10yr": 5859,
+      "cum_natural_increase_10yr": 8375,
+      "in_migration_2561": 8867,
+      "out_migration_2561": 12206,
+      "net_migration_2561": -3339,
+      "net_migration_rate_2561": -21.61,
+      "cum_movein_10yr": 96774,
+      "cum_moveout_10yr": 113470,
+      "cum_net_migration_10yr": -16696,
+      "rank_elderly_desc": 16,
+      "rank_oadr_desc": 16,
+      "rank_net_mig_10yr_asc": 18,
+      "rank_natural_asc": 39,
+      "rank_density_desc": 31,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        3.69,
+        4.31,
+        5.02,
+        6.07,
+        6.14,
+        6.55,
+        7.99,
+        8.92,
+        8.17,
+        8.09,
+        7.63,
+        7.25,
+        6.06,
+        4.7,
+        3.25,
+        2.63,
+        3.53
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 11871,
+          "out": 12819,
+          "net": -948
+        },
+        {
+          "year": 2553,
+          "in": 9604,
+          "out": 10987,
+          "net": -1383
+        },
+        {
+          "year": 2554,
+          "in": 10438,
+          "out": 11668,
+          "net": -1230
+        },
+        {
+          "year": 2555,
+          "in": 10470,
+          "out": 11446,
+          "net": -976
+        },
+        {
+          "year": 2556,
+          "in": 9911,
+          "out": 10450,
+          "net": -539
+        },
+        {
+          "year": 2557,
+          "in": 9367,
+          "out": 11026,
+          "net": -1659
+        },
+        {
+          "year": 2558,
+          "in": 8783,
+          "out": 10564,
+          "net": -1781
+        },
+        {
+          "year": 2559,
+          "in": 8817,
+          "out": 10502,
+          "net": -1685
+        },
+        {
+          "year": 2560,
+          "in": 8646,
+          "out": 11802,
+          "net": -3156
+        },
+        {
+          "year": 2561,
+          "in": 8867,
+          "out": 12206,
+          "net": -3339
+        }
+      ]
+    },
+    {
+      "dcode": 1031,
+      "district_th": "บางคอแหลม",
+      "district_en": "Bang Kho Laem",
+      "zone_bma": "กรุงเทพใต้",
+      "pop_total_2567": 76224,
+      "pop_male_2567": 35777,
+      "pop_female_2567": 40447,
+      "households_2567": 40867,
+      "area_km2": 10.921,
+      "pop_density_km2": 6979.6,
+      "pop_0_14": 11182,
+      "pop_15_59": 49233,
+      "pop_60_plus": 15809,
+      "pop_65_plus": 10575,
+      "pct_youth_0_14": 14.67,
+      "pct_working_15_59": 64.59,
+      "pct_elderly_60_plus": 20.74,
+      "pct_elderly_65_plus": 13.87,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 32.11,
+      "oadr_65_to_15_64": 19.42,
+      "aging_index": 141.4,
+      "births_2567": 1873,
+      "deaths_2567": 1337,
+      "natural_increase_2567": 536,
+      "cbr_2567": 24.57,
+      "cdr_2567": 17.54,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 42389,
+      "cum_deaths_10yr": 10011,
+      "cum_natural_increase_10yr": 32378,
+      "in_migration_2561": 11397,
+      "out_migration_2561": 4237,
+      "net_migration_2561": 7160,
+      "net_migration_rate_2561": 93.93,
+      "cum_movein_10yr": 55357,
+      "cum_moveout_10yr": 70753,
+      "cum_net_migration_10yr": -15396,
+      "rank_elderly_desc": 14,
+      "rank_oadr_desc": 13,
+      "rank_net_mig_10yr_asc": 21,
+      "rank_natural_asc": 42,
+      "rank_density_desc": 15,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        4.12,
+        5.0,
+        5.55,
+        6.32,
+        7.29,
+        6.89,
+        7.0,
+        7.44,
+        7.15,
+        7.08,
+        7.72,
+        7.7,
+        6.87,
+        5.24,
+        3.23,
+        2.49,
+        2.91
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 5035,
+          "out": 8736,
+          "net": -3701
+        },
+        {
+          "year": 2553,
+          "in": 4735,
+          "out": 7769,
+          "net": -3034
+        },
+        {
+          "year": 2554,
+          "in": 4017,
+          "out": 7108,
+          "net": -3091
+        },
+        {
+          "year": 2555,
+          "in": 3981,
+          "out": 6674,
+          "net": -2693
+        },
+        {
+          "year": 2556,
+          "in": 3744,
+          "out": 8454,
+          "net": -4710
+        },
+        {
+          "year": 2557,
+          "in": 3458,
+          "out": 8412,
+          "net": -4954
+        },
+        {
+          "year": 2558,
+          "in": 3514,
+          "out": 7762,
+          "net": -4248
+        },
+        {
+          "year": 2559,
+          "in": 3569,
+          "out": 7196,
+          "net": -3627
+        },
+        {
+          "year": 2560,
+          "in": 11907,
+          "out": 4405,
+          "net": 7502
+        },
+        {
+          "year": 2561,
+          "in": 11397,
+          "out": 4237,
+          "net": 7160
+        }
+      ]
+    },
+    {
+      "dcode": 1032,
+      "district_th": "ประเวศ",
+      "district_en": "Prawet",
+      "zone_bma": "กรุงเทพตะวันออก",
+      "pop_total_2567": 184355,
+      "pop_male_2567": 86073,
+      "pop_female_2567": 98282,
+      "households_2567": 97910,
+      "area_km2": 52.49,
+      "pop_density_km2": 3512.2,
+      "pop_0_14": 34410,
+      "pop_15_59": 124453,
+      "pop_60_plus": 25492,
+      "pop_65_plus": 16835,
+      "pct_youth_0_14": 18.67,
+      "pct_working_15_59": 67.51,
+      "pct_elderly_60_plus": 13.83,
+      "pct_elderly_65_plus": 9.13,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 20.48,
+      "oadr_65_to_15_64": 12.65,
+      "aging_index": 74.1,
+      "births_2567": 2673,
+      "deaths_2567": 2154,
+      "natural_increase_2567": 519,
+      "cbr_2567": 14.5,
+      "cdr_2567": 11.68,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 30092,
+      "cum_deaths_10yr": 7442,
+      "cum_natural_increase_10yr": 22650,
+      "in_migration_2561": 11633,
+      "out_migration_2561": 3747,
+      "net_migration_2561": 7886,
+      "net_migration_rate_2561": 42.78,
+      "cum_movein_10yr": 119699,
+      "cum_moveout_10yr": 97076,
+      "cum_net_migration_10yr": 22623,
+      "rank_elderly_desc": 42,
+      "rank_oadr_desc": 41,
+      "rank_net_mig_10yr_asc": 46,
+      "rank_natural_asc": 41,
+      "rank_density_desc": 41,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "ชานเมืองโตแต่ไม่ครบ"
+      ],
+      "matched_case_ids": [
+        "punggol"
+      ],
+      "age_17_pct": [
+        5.89,
+        6.31,
+        6.46,
+        6.71,
+        6.85,
+        6.39,
+        7.44,
+        9.28,
+        9.02,
+        8.6,
+        7.28,
+        5.93,
+        4.7,
+        3.55,
+        2.26,
+        1.64,
+        1.68
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 12882,
+          "out": 11810,
+          "net": 1072
+        },
+        {
+          "year": 2553,
+          "in": 11454,
+          "out": 11609,
+          "net": -155
+        },
+        {
+          "year": 2554,
+          "in": 11773,
+          "out": 10907,
+          "net": 866
+        },
+        {
+          "year": 2555,
+          "in": 11911,
+          "out": 10520,
+          "net": 1391
+        },
+        {
+          "year": 2556,
+          "in": 11844,
+          "out": 11698,
+          "net": 146
+        },
+        {
+          "year": 2557,
+          "in": 11953,
+          "out": 11222,
+          "net": 731
+        },
+        {
+          "year": 2558,
+          "in": 11576,
+          "out": 10721,
+          "net": 855
+        },
+        {
+          "year": 2559,
+          "in": 12813,
+          "out": 10949,
+          "net": 1864
+        },
+        {
+          "year": 2560,
+          "in": 11860,
+          "out": 3893,
+          "net": 7967
+        },
+        {
+          "year": 2561,
+          "in": 11633,
+          "out": 3747,
+          "net": 7886
+        }
+      ]
+    },
+    {
+      "dcode": 1033,
+      "district_th": "คลองเตย",
+      "district_en": "Khlong Toei",
+      "zone_bma": "กรุงเทพใต้",
+      "pop_total_2567": 89013,
+      "pop_male_2567": 41969,
+      "pop_female_2567": 47044,
+      "households_2567": 83803,
+      "area_km2": 12.994,
+      "pop_density_km2": 6850.3,
+      "pop_0_14": 13269,
+      "pop_15_59": 60184,
+      "pop_60_plus": 15560,
+      "pop_65_plus": 10553,
+      "pct_youth_0_14": 14.91,
+      "pct_working_15_59": 67.61,
+      "pct_elderly_60_plus": 17.48,
+      "pct_elderly_65_plus": 11.86,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 25.85,
+      "oadr_65_to_15_64": 16.19,
+      "aging_index": 117.3,
+      "births_2567": 1687,
+      "deaths_2567": 475,
+      "natural_increase_2567": 1212,
+      "cbr_2567": 18.95,
+      "cdr_2567": 5.34,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 7567,
+      "cum_deaths_10yr": 6369,
+      "cum_natural_increase_10yr": 1198,
+      "in_migration_2561": 4564,
+      "out_migration_2561": 3441,
+      "net_migration_2561": 1123,
+      "net_migration_rate_2561": 12.62,
+      "cum_movein_10yr": 53487,
+      "cum_moveout_10yr": 62380,
+      "cum_net_migration_10yr": -8893,
+      "rank_elderly_desc": 31,
+      "rank_oadr_desc": 30,
+      "rank_net_mig_10yr_asc": 30,
+      "rank_natural_asc": 44,
+      "rank_density_desc": 16,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "vienna"
+      ],
+      "age_17_pct": [
+        4.55,
+        5.05,
+        5.3,
+        6.02,
+        7.1,
+        7.06,
+        7.94,
+        8.57,
+        7.87,
+        7.86,
+        8.01,
+        7.2,
+        5.63,
+        4.5,
+        2.78,
+        1.98,
+        2.6
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 6265,
+          "out": 8177,
+          "net": -1912
+        },
+        {
+          "year": 2553,
+          "in": 5876,
+          "out": 7590,
+          "net": -1714
+        },
+        {
+          "year": 2554,
+          "in": 5683,
+          "out": 7319,
+          "net": -1636
+        },
+        {
+          "year": 2555,
+          "in": 5135,
+          "out": 6691,
+          "net": -1556
+        },
+        {
+          "year": 2556,
+          "in": 5461,
+          "out": 6500,
+          "net": -1039
+        },
+        {
+          "year": 2557,
+          "in": 5674,
+          "out": 6726,
+          "net": -1052
+        },
+        {
+          "year": 2558,
+          "in": 4893,
+          "out": 5931,
+          "net": -1038
+        },
+        {
+          "year": 2559,
+          "in": 5352,
+          "out": 6395,
+          "net": -1043
+        },
+        {
+          "year": 2560,
+          "in": 4584,
+          "out": 3610,
+          "net": 974
+        },
+        {
+          "year": 2561,
+          "in": 4564,
+          "out": 3441,
+          "net": 1123
+        }
+      ]
+    },
+    {
+      "dcode": 1034,
+      "district_th": "สวนหลวง",
+      "district_en": "Suan Luang",
+      "zone_bma": "กรุงเทพใต้",
+      "pop_total_2567": 123405,
+      "pop_male_2567": 56013,
+      "pop_female_2567": 67392,
+      "households_2567": 85646,
+      "area_km2": 23.678,
+      "pop_density_km2": 5211.8,
+      "pop_0_14": 20032,
+      "pop_15_59": 83467,
+      "pop_60_plus": 19906,
+      "pop_65_plus": 13562,
+      "pct_youth_0_14": 16.23,
+      "pct_working_15_59": 67.64,
+      "pct_elderly_60_plus": 16.13,
+      "pct_elderly_65_plus": 10.99,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 23.85,
+      "oadr_65_to_15_64": 15.1,
+      "aging_index": 99.4,
+      "births_2567": 891,
+      "deaths_2567": 886,
+      "natural_increase_2567": 5,
+      "cbr_2567": 7.22,
+      "cdr_2567": 7.18,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 28915,
+      "cum_deaths_10yr": 7527,
+      "cum_natural_increase_10yr": 21388,
+      "in_migration_2561": 6979,
+      "out_migration_2561": 17464,
+      "net_migration_2561": -10485,
+      "net_migration_rate_2561": -84.96,
+      "cum_movein_10yr": 73017,
+      "cum_moveout_10yr": 102533,
+      "cum_net_migration_10yr": -29516,
+      "rank_elderly_desc": 35,
+      "rank_oadr_desc": 34,
+      "rank_net_mig_10yr_asc": 8,
+      "rank_natural_asc": 31,
+      "rank_density_desc": 25,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "vienna"
+      ],
+      "age_17_pct": [
+        5.01,
+        5.27,
+        5.95,
+        6.33,
+        6.68,
+        6.86,
+        8.28,
+        9.37,
+        8.57,
+        8.12,
+        7.25,
+        6.17,
+        5.14,
+        4.17,
+        2.74,
+        1.98,
+        2.1
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 7198,
+          "out": 8099,
+          "net": -901
+        },
+        {
+          "year": 2553,
+          "in": 6747,
+          "out": 7848,
+          "net": -1101
+        },
+        {
+          "year": 2554,
+          "in": 6247,
+          "out": 8406,
+          "net": -2159
+        },
+        {
+          "year": 2555,
+          "in": 6823,
+          "out": 8390,
+          "net": -1567
+        },
+        {
+          "year": 2556,
+          "in": 7396,
+          "out": 9119,
+          "net": -1723
+        },
+        {
+          "year": 2557,
+          "in": 8373,
+          "out": 9715,
+          "net": -1342
+        },
+        {
+          "year": 2558,
+          "in": 7867,
+          "out": 8582,
+          "net": -715
+        },
+        {
+          "year": 2559,
+          "in": 8134,
+          "out": 8918,
+          "net": -784
+        },
+        {
+          "year": 2560,
+          "in": 7253,
+          "out": 15992,
+          "net": -8739
+        },
+        {
+          "year": 2561,
+          "in": 6979,
+          "out": 17464,
+          "net": -10485
+        }
+      ]
+    },
+    {
+      "dcode": 1035,
+      "district_th": "จอมทอง",
+      "district_en": "Chom Thong",
+      "zone_bma": "กรุงธนเหนือ",
+      "pop_total_2567": 141412,
+      "pop_male_2567": 63927,
+      "pop_female_2567": 77485,
+      "households_2567": 74595,
+      "area_km2": 26.265,
+      "pop_density_km2": 5384.1,
+      "pop_0_14": 20431,
+      "pop_15_59": 94799,
+      "pop_60_plus": 26182,
+      "pop_65_plus": 17387,
+      "pct_youth_0_14": 14.45,
+      "pct_working_15_59": 67.04,
+      "pct_elderly_60_plus": 18.51,
+      "pct_elderly_65_plus": 12.3,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 27.62,
+      "oadr_65_to_15_64": 16.78,
+      "aging_index": 128.2,
+      "births_2567": 223,
+      "deaths_2567": 806,
+      "natural_increase_2567": -583,
+      "cbr_2567": 1.58,
+      "cdr_2567": 5.7,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 9785,
+      "cum_deaths_10yr": 8069,
+      "cum_natural_increase_10yr": 1716,
+      "in_migration_2561": 6850,
+      "out_migration_2561": 9141,
+      "net_migration_2561": -2291,
+      "net_migration_rate_2561": -16.2,
+      "cum_movein_10yr": 76399,
+      "cum_moveout_10yr": 92020,
+      "cum_net_migration_10yr": -15621,
+      "rank_elderly_desc": 24,
+      "rank_oadr_desc": 24,
+      "rank_net_mig_10yr_asc": 20,
+      "rank_natural_asc": 5,
+      "rank_density_desc": 23,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "nagareyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        4.26,
+        4.87,
+        5.32,
+        6.43,
+        7.35,
+        7.1,
+        7.45,
+        7.69,
+        7.45,
+        7.92,
+        8.02,
+        7.63,
+        6.22,
+        4.67,
+        2.89,
+        2.22,
+        2.52
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 9116,
+          "out": 10106,
+          "net": -990
+        },
+        {
+          "year": 2553,
+          "in": 8257,
+          "out": 9990,
+          "net": -1733
+        },
+        {
+          "year": 2554,
+          "in": 7480,
+          "out": 10062,
+          "net": -2582
+        },
+        {
+          "year": 2555,
+          "in": 7685,
+          "out": 9750,
+          "net": -2065
+        },
+        {
+          "year": 2556,
+          "in": 7643,
+          "out": 9046,
+          "net": -1403
+        },
+        {
+          "year": 2557,
+          "in": 7783,
+          "out": 8600,
+          "net": -817
+        },
+        {
+          "year": 2558,
+          "in": 7552,
+          "out": 8362,
+          "net": -810
+        },
+        {
+          "year": 2559,
+          "in": 7238,
+          "out": 7891,
+          "net": -653
+        },
+        {
+          "year": 2560,
+          "in": 6795,
+          "out": 9072,
+          "net": -2277
+        },
+        {
+          "year": 2561,
+          "in": 6850,
+          "out": 9141,
+          "net": -2291
+        }
+      ]
+    },
+    {
+      "dcode": 1036,
+      "district_th": "ดอนเมือง",
+      "district_en": "Don Mueang",
+      "zone_bma": "กรุงเทพเหนือ",
+      "pop_total_2567": 166047,
+      "pop_male_2567": 82415,
+      "pop_female_2567": 83632,
+      "households_2567": 83308,
+      "area_km2": 36.803,
+      "pop_density_km2": 4511.8,
+      "pop_0_14": 24880,
+      "pop_15_59": 117986,
+      "pop_60_plus": 23181,
+      "pop_65_plus": 14779,
+      "pct_youth_0_14": 14.98,
+      "pct_working_15_59": 71.06,
+      "pct_elderly_60_plus": 13.96,
+      "pct_elderly_65_plus": 8.9,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 19.65,
+      "oadr_65_to_15_64": 11.69,
+      "aging_index": 93.2,
+      "births_2567": 5,
+      "deaths_2567": 585,
+      "natural_increase_2567": -580,
+      "cbr_2567": 0.03,
+      "cdr_2567": 3.52,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 61,
+      "cum_deaths_10yr": 4816,
+      "cum_natural_increase_10yr": -4755,
+      "in_migration_2561": 14315,
+      "out_migration_2561": 9191,
+      "net_migration_2561": 5124,
+      "net_migration_rate_2561": 30.86,
+      "cum_movein_10yr": 140701,
+      "cum_moveout_10yr": 119981,
+      "cum_net_migration_10yr": 20720,
+      "rank_elderly_desc": 41,
+      "rank_oadr_desc": 43,
+      "rank_net_mig_10yr_asc": 45,
+      "rank_natural_asc": 6,
+      "rank_density_desc": 33,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "ห้องคลอดร้าง",
+        "ชานเมืองโตแต่ไม่ครบ"
+      ],
+      "matched_case_ids": [
+        "punggol",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        4.32,
+        5.24,
+        5.43,
+        6.56,
+        9.53,
+        7.08,
+        7.69,
+        8.27,
+        8.07,
+        8.56,
+        8.29,
+        7.0,
+        5.06,
+        3.5,
+        2.2,
+        1.54,
+        1.67
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 14839,
+          "out": 13124,
+          "net": 1715
+        },
+        {
+          "year": 2553,
+          "in": 14355,
+          "out": 12659,
+          "net": 1696
+        },
+        {
+          "year": 2554,
+          "in": 13173,
+          "out": 12534,
+          "net": 639
+        },
+        {
+          "year": 2555,
+          "in": 14912,
+          "out": 13503,
+          "net": 1409
+        },
+        {
+          "year": 2556,
+          "in": 14027,
+          "out": 12119,
+          "net": 1908
+        },
+        {
+          "year": 2557,
+          "in": 13582,
+          "out": 12548,
+          "net": 1034
+        },
+        {
+          "year": 2558,
+          "in": 13317,
+          "out": 12382,
+          "net": 935
+        },
+        {
+          "year": 2559,
+          "in": 14484,
+          "out": 12982,
+          "net": 1502
+        },
+        {
+          "year": 2560,
+          "in": 13697,
+          "out": 8939,
+          "net": 4758
+        },
+        {
+          "year": 2561,
+          "in": 14315,
+          "out": 9191,
+          "net": 5124
+        }
+      ]
+    },
+    {
+      "dcode": 1037,
+      "district_th": "ราชเทวี",
+      "district_en": "Ratchathewi",
+      "zone_bma": "กรุงเทพกลาง",
+      "pop_total_2567": 63025,
+      "pop_male_2567": 30205,
+      "pop_female_2567": 32820,
+      "households_2567": 58075,
+      "area_km2": 7.126,
+      "pop_density_km2": 8844.4,
+      "pop_0_14": 8097,
+      "pop_15_59": 42448,
+      "pop_60_plus": 12480,
+      "pop_65_plus": 8721,
+      "pct_youth_0_14": 12.85,
+      "pct_working_15_59": 67.35,
+      "pct_elderly_60_plus": 19.8,
+      "pct_elderly_65_plus": 13.84,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 29.4,
+      "oadr_65_to_15_64": 18.87,
+      "aging_index": 154.1,
+      "births_2567": 5875,
+      "deaths_2567": 4431,
+      "natural_increase_2567": 1444,
+      "cbr_2567": 93.22,
+      "cdr_2567": 70.31,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 114977,
+      "cum_deaths_10yr": 21253,
+      "cum_natural_increase_10yr": 93724,
+      "in_migration_2561": 3596,
+      "out_migration_2561": 13368,
+      "net_migration_2561": -9772,
+      "net_migration_rate_2561": -155.05,
+      "cum_movein_10yr": 40831,
+      "cum_moveout_10yr": 125957,
+      "cum_net_migration_10yr": -85126,
+      "rank_elderly_desc": 19,
+      "rank_oadr_desc": 19,
+      "rank_net_mig_10yr_asc": 1,
+      "rank_natural_asc": 47,
+      "rank_density_desc": 8,
+      "is_hospital_hub": true,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "vienna",
+        "toyama"
+      ],
+      "age_17_pct": [
+        3.62,
+        4.33,
+        4.91,
+        6.36,
+        9.79,
+        7.23,
+        6.74,
+        7.35,
+        6.89,
+        7.21,
+        7.98,
+        7.81,
+        5.96,
+        4.62,
+        2.93,
+        2.43,
+        3.86
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 4915,
+          "out": 10260,
+          "net": -5345
+        },
+        {
+          "year": 2553,
+          "in": 3994,
+          "out": 9374,
+          "net": -5380
+        },
+        {
+          "year": 2554,
+          "in": 4179,
+          "out": 9862,
+          "net": -5683
+        },
+        {
+          "year": 2555,
+          "in": 4201,
+          "out": 9151,
+          "net": -4950
+        },
+        {
+          "year": 2556,
+          "in": 4102,
+          "out": 15629,
+          "net": -11527
+        },
+        {
+          "year": 2557,
+          "in": 3963,
+          "out": 14989,
+          "net": -11026
+        },
+        {
+          "year": 2558,
+          "in": 4034,
+          "out": 15119,
+          "net": -11085
+        },
+        {
+          "year": 2559,
+          "in": 3880,
+          "out": 15478,
+          "net": -11598
+        },
+        {
+          "year": 2560,
+          "in": 3967,
+          "out": 12727,
+          "net": -8760
+        },
+        {
+          "year": 2561,
+          "in": 3596,
+          "out": 13368,
+          "net": -9772
+        }
+      ]
+    },
+    {
+      "dcode": 1038,
+      "district_th": "ลาดพร้าว",
+      "district_en": "Lat Phrao",
+      "zone_bma": "กรุงเทพเหนือ",
+      "pop_total_2567": 112086,
+      "pop_male_2567": 50667,
+      "pop_female_2567": 61419,
+      "households_2567": 60732,
+      "area_km2": 22.157,
+      "pop_density_km2": 5058.7,
+      "pop_0_14": 16597,
+      "pop_15_59": 74276,
+      "pop_60_plus": 21213,
+      "pop_65_plus": 14304,
+      "pct_youth_0_14": 14.81,
+      "pct_working_15_59": 66.27,
+      "pct_elderly_60_plus": 18.93,
+      "pct_elderly_65_plus": 12.76,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 28.56,
+      "oadr_65_to_15_64": 17.62,
+      "aging_index": 127.8,
+      "births_2567": 563,
+      "deaths_2567": 501,
+      "natural_increase_2567": 62,
+      "cbr_2567": 5.02,
+      "cdr_2567": 4.47,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 6866,
+      "cum_deaths_10yr": 5637,
+      "cum_natural_increase_10yr": 1229,
+      "in_migration_2561": 6036,
+      "out_migration_2561": 5415,
+      "net_migration_2561": 621,
+      "net_migration_rate_2561": 5.54,
+      "cum_movein_10yr": 74360,
+      "cum_moveout_10yr": 73555,
+      "cum_net_migration_10yr": 805,
+      "rank_elderly_desc": 23,
+      "rank_oadr_desc": 22,
+      "rank_net_mig_10yr_asc": 39,
+      "rank_natural_asc": 35,
+      "rank_density_desc": 26,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "ชานเมืองโตแต่ไม่ครบ"
+      ],
+      "matched_case_ids": [
+        "punggol",
+        "toyama"
+      ],
+      "age_17_pct": [
+        4.14,
+        4.94,
+        5.73,
+        5.79,
+        6.33,
+        6.05,
+        7.54,
+        9.16,
+        8.56,
+        8.27,
+        7.55,
+        7.01,
+        6.16,
+        5.07,
+        3.24,
+        2.16,
+        2.29
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 9535,
+          "out": 8164,
+          "net": 1371
+        },
+        {
+          "year": 2553,
+          "in": 8939,
+          "out": 8693,
+          "net": 246
+        },
+        {
+          "year": 2554,
+          "in": 7979,
+          "out": 8131,
+          "net": -152
+        },
+        {
+          "year": 2555,
+          "in": 7687,
+          "out": 7691,
+          "net": -4
+        },
+        {
+          "year": 2556,
+          "in": 7635,
+          "out": 7441,
+          "net": 194
+        },
+        {
+          "year": 2557,
+          "in": 7303,
+          "out": 7713,
+          "net": -410
+        },
+        {
+          "year": 2558,
+          "in": 6712,
+          "out": 7354,
+          "net": -642
+        },
+        {
+          "year": 2559,
+          "in": 6429,
+          "out": 7467,
+          "net": -1038
+        },
+        {
+          "year": 2560,
+          "in": 6105,
+          "out": 5486,
+          "net": 619
+        },
+        {
+          "year": 2561,
+          "in": 6036,
+          "out": 5415,
+          "net": 621
+        }
+      ]
+    },
+    {
+      "dcode": 1039,
+      "district_th": "วัฒนา",
+      "district_en": "Watthana",
+      "zone_bma": "กรุงเทพใต้",
+      "pop_total_2567": 80349,
+      "pop_male_2567": 37026,
+      "pop_female_2567": 43323,
+      "households_2567": 87305,
+      "area_km2": 12.565,
+      "pop_density_km2": 6394.7,
+      "pop_0_14": 11233,
+      "pop_15_59": 50190,
+      "pop_60_plus": 18926,
+      "pop_65_plus": 13817,
+      "pct_youth_0_14": 13.98,
+      "pct_working_15_59": 62.46,
+      "pct_elderly_60_plus": 23.55,
+      "pct_elderly_65_plus": 17.2,
+      "aging_stage": "Complete Aged Society (สังคมสูงวัยโดยสมบูรณ์)",
+      "oadr_60_to_15_59": 37.71,
+      "oadr_65_to_15_64": 24.99,
+      "aging_index": 168.5,
+      "births_2567": 2557,
+      "deaths_2567": 645,
+      "natural_increase_2567": 1912,
+      "cbr_2567": 31.82,
+      "cdr_2567": 8.03,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 28994,
+      "cum_deaths_10yr": 6388,
+      "cum_natural_increase_10yr": 22606,
+      "in_migration_2561": 3487,
+      "out_migration_2561": 7921,
+      "net_migration_2561": -4434,
+      "net_migration_rate_2561": -55.18,
+      "cum_movein_10yr": 35646,
+      "cum_moveout_10yr": 58201,
+      "cum_net_migration_10yr": -22555,
+      "rank_elderly_desc": 5,
+      "rank_oadr_desc": 5,
+      "rank_net_mig_10yr_asc": 14,
+      "rank_natural_asc": 49,
+      "rank_density_desc": 19,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "toyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        4.13,
+        4.68,
+        5.16,
+        5.67,
+        6.05,
+        6.19,
+        7.12,
+        8.05,
+        7.57,
+        7.79,
+        7.14,
+        6.88,
+        6.36,
+        5.31,
+        3.86,
+        2.94,
+        5.08
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 3790,
+          "out": 5686,
+          "net": -1896
+        },
+        {
+          "year": 2553,
+          "in": 3547,
+          "out": 5164,
+          "net": -1617
+        },
+        {
+          "year": 2554,
+          "in": 3223,
+          "out": 4887,
+          "net": -1664
+        },
+        {
+          "year": 2555,
+          "in": 3486,
+          "out": 5033,
+          "net": -1547
+        },
+        {
+          "year": 2556,
+          "in": 3903,
+          "out": 5722,
+          "net": -1819
+        },
+        {
+          "year": 2557,
+          "in": 3682,
+          "out": 5774,
+          "net": -2092
+        },
+        {
+          "year": 2558,
+          "in": 3520,
+          "out": 5581,
+          "net": -2061
+        },
+        {
+          "year": 2559,
+          "in": 3690,
+          "out": 5436,
+          "net": -1746
+        },
+        {
+          "year": 2560,
+          "in": 3318,
+          "out": 6997,
+          "net": -3679
+        },
+        {
+          "year": 2561,
+          "in": 3487,
+          "out": 7921,
+          "net": -4434
+        }
+      ]
+    },
+    {
+      "dcode": 1040,
+      "district_th": "บางแค",
+      "district_en": "Bang Khae",
+      "zone_bma": "กรุงธนใต้",
+      "pop_total_2567": 192481,
+      "pop_male_2567": 88757,
+      "pop_female_2567": 103724,
+      "households_2567": 97890,
+      "area_km2": 44.456,
+      "pop_density_km2": 4329.7,
+      "pop_0_14": 28252,
+      "pop_15_59": 131640,
+      "pop_60_plus": 32589,
+      "pop_65_plus": 21161,
+      "pct_youth_0_14": 14.68,
+      "pct_working_15_59": 68.39,
+      "pct_elderly_60_plus": 16.93,
+      "pct_elderly_65_plus": 10.99,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 24.76,
+      "oadr_65_to_15_64": 14.79,
+      "aging_index": 115.3,
+      "births_2567": 1792,
+      "deaths_2567": 2428,
+      "natural_increase_2567": -636,
+      "cbr_2567": 9.31,
+      "cdr_2567": 12.61,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 18976,
+      "cum_deaths_10yr": 8278,
+      "cum_natural_increase_10yr": 10698,
+      "in_migration_2561": 3160,
+      "out_migration_2561": 13804,
+      "net_migration_2561": -10644,
+      "net_migration_rate_2561": -55.3,
+      "cum_movein_10yr": 95191,
+      "cum_moveout_10yr": 123172,
+      "cum_net_migration_10yr": -27981,
+      "rank_elderly_desc": 32,
+      "rank_oadr_desc": 32,
+      "rank_net_mig_10yr_asc": 9,
+      "rank_natural_asc": 3,
+      "rank_density_desc": 36,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "vienna",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        4.3,
+        4.9,
+        5.48,
+        6.44,
+        7.47,
+        6.85,
+        7.07,
+        7.99,
+        7.97,
+        8.39,
+        8.58,
+        7.62,
+        5.94,
+        4.25,
+        2.61,
+        2.02,
+        2.12
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 12286,
+          "out": 13304,
+          "net": -1018
+        },
+        {
+          "year": 2553,
+          "in": 11375,
+          "out": 12797,
+          "net": -1422
+        },
+        {
+          "year": 2554,
+          "in": 11061,
+          "out": 12475,
+          "net": -1414
+        },
+        {
+          "year": 2555,
+          "in": 12532,
+          "out": 13649,
+          "net": -1117
+        },
+        {
+          "year": 2556,
+          "in": 10631,
+          "out": 11020,
+          "net": -389
+        },
+        {
+          "year": 2557,
+          "in": 10613,
+          "out": 11661,
+          "net": -1048
+        },
+        {
+          "year": 2558,
+          "in": 10064,
+          "out": 10185,
+          "net": -121
+        },
+        {
+          "year": 2559,
+          "in": 10285,
+          "out": 10126,
+          "net": 159
+        },
+        {
+          "year": 2560,
+          "in": 3184,
+          "out": 14151,
+          "net": -10967
+        },
+        {
+          "year": 2561,
+          "in": 3160,
+          "out": 13804,
+          "net": -10644
+        }
+      ]
+    },
+    {
+      "dcode": 1041,
+      "district_th": "หลักสี่",
+      "district_en": "Lak Si",
+      "zone_bma": "กรุงเทพเหนือ",
+      "pop_total_2567": 98177,
+      "pop_male_2567": 46653,
+      "pop_female_2567": 51524,
+      "households_2567": 62353,
+      "area_km2": 22.841,
+      "pop_density_km2": 4298.3,
+      "pop_0_14": 13129,
+      "pop_15_59": 65935,
+      "pop_60_plus": 19113,
+      "pop_65_plus": 13007,
+      "pct_youth_0_14": 13.37,
+      "pct_working_15_59": 67.16,
+      "pct_elderly_60_plus": 19.47,
+      "pct_elderly_65_plus": 13.25,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 28.99,
+      "oadr_65_to_15_64": 18.05,
+      "aging_index": 145.6,
+      "births_2567": 916,
+      "deaths_2567": 1995,
+      "natural_increase_2567": -1079,
+      "cbr_2567": 9.33,
+      "cdr_2567": 20.32,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 10737,
+      "cum_deaths_10yr": 7250,
+      "cum_natural_increase_10yr": 3487,
+      "in_migration_2561": 7199,
+      "out_migration_2561": 5526,
+      "net_migration_2561": 1673,
+      "net_migration_rate_2561": 17.04,
+      "cum_movein_10yr": 65126,
+      "cum_moveout_10yr": 75366,
+      "cum_net_migration_10yr": -10240,
+      "rank_elderly_desc": 20,
+      "rank_oadr_desc": 20,
+      "rank_net_mig_10yr_asc": 28,
+      "rank_natural_asc": 1,
+      "rank_density_desc": 38,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "สูงวัยเข้มข้น",
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "nagareyama",
+        "toyama"
+      ],
+      "age_17_pct": [
+        3.97,
+        4.43,
+        4.97,
+        5.81,
+        7.74,
+        6.55,
+        6.98,
+        7.97,
+        8.27,
+        8.15,
+        8.07,
+        7.62,
+        6.22,
+        4.95,
+        3.38,
+        2.43,
+        2.49
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 7901,
+          "out": 8750,
+          "net": -849
+        },
+        {
+          "year": 2553,
+          "in": 7011,
+          "out": 8333,
+          "net": -1322
+        },
+        {
+          "year": 2554,
+          "in": 6411,
+          "out": 8575,
+          "net": -2164
+        },
+        {
+          "year": 2555,
+          "in": 6865,
+          "out": 8331,
+          "net": -1466
+        },
+        {
+          "year": 2556,
+          "in": 6243,
+          "out": 7775,
+          "net": -1532
+        },
+        {
+          "year": 2557,
+          "in": 5729,
+          "out": 7585,
+          "net": -1856
+        },
+        {
+          "year": 2558,
+          "in": 5894,
+          "out": 7524,
+          "net": -1630
+        },
+        {
+          "year": 2559,
+          "in": 6211,
+          "out": 7611,
+          "net": -1400
+        },
+        {
+          "year": 2560,
+          "in": 5662,
+          "out": 5356,
+          "net": 306
+        },
+        {
+          "year": 2561,
+          "in": 7199,
+          "out": 5526,
+          "net": 1673
+        }
+      ]
+    },
+    {
+      "dcode": 1042,
+      "district_th": "สายไหม",
+      "district_en": "Sai Mai",
+      "zone_bma": "กรุงเทพเหนือ",
+      "pop_total_2567": 212575,
+      "pop_male_2567": 99098,
+      "pop_female_2567": 113477,
+      "households_2567": 112297,
+      "area_km2": 44.615,
+      "pop_density_km2": 4764.6,
+      "pop_0_14": 35779,
+      "pop_15_59": 147877,
+      "pop_60_plus": 28919,
+      "pop_65_plus": 18826,
+      "pct_youth_0_14": 16.83,
+      "pct_working_15_59": 69.56,
+      "pct_elderly_60_plus": 13.6,
+      "pct_elderly_65_plus": 8.86,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 19.56,
+      "oadr_65_to_15_64": 11.92,
+      "aging_index": 80.8,
+      "births_2567": 2958,
+      "deaths_2567": 2378,
+      "natural_increase_2567": 580,
+      "cbr_2567": 13.92,
+      "cdr_2567": 11.19,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 48811,
+      "cum_deaths_10yr": 13404,
+      "cum_natural_increase_10yr": 35407,
+      "in_migration_2561": 15583,
+      "out_migration_2561": 9867,
+      "net_migration_2561": 5716,
+      "net_migration_rate_2561": 26.89,
+      "cum_movein_10yr": 154272,
+      "cum_moveout_10yr": 141400,
+      "cum_net_migration_10yr": 12872,
+      "rank_elderly_desc": 44,
+      "rank_oadr_desc": 44,
+      "rank_net_mig_10yr_asc": 41,
+      "rank_natural_asc": 43,
+      "rank_density_desc": 28,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "ชานเมืองโตแต่ไม่ครบ"
+      ],
+      "matched_case_ids": [
+        "punggol"
+      ],
+      "age_17_pct": [
+        5.01,
+        5.82,
+        6.0,
+        6.53,
+        7.27,
+        6.29,
+        7.36,
+        8.67,
+        8.61,
+        9.22,
+        8.81,
+        6.8,
+        4.75,
+        3.35,
+        2.21,
+        1.66,
+        1.64
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 15748,
+          "out": 14965,
+          "net": 783
+        },
+        {
+          "year": 2553,
+          "in": 17826,
+          "out": 15063,
+          "net": 2763
+        },
+        {
+          "year": 2554,
+          "in": 16047,
+          "out": 14400,
+          "net": 1647
+        },
+        {
+          "year": 2555,
+          "in": 15046,
+          "out": 14641,
+          "net": 405
+        },
+        {
+          "year": 2556,
+          "in": 15316,
+          "out": 16082,
+          "net": -766
+        },
+        {
+          "year": 2557,
+          "in": 14971,
+          "out": 15837,
+          "net": -866
+        },
+        {
+          "year": 2558,
+          "in": 14928,
+          "out": 15594,
+          "net": -666
+        },
+        {
+          "year": 2559,
+          "in": 14576,
+          "out": 15326,
+          "net": -750
+        },
+        {
+          "year": 2560,
+          "in": 14231,
+          "out": 9625,
+          "net": 4606
+        },
+        {
+          "year": 2561,
+          "in": 15583,
+          "out": 9867,
+          "net": 5716
+        }
+      ]
+    },
+    {
+      "dcode": 1043,
+      "district_th": "คันนายาว",
+      "district_en": "Khan Na Yao",
+      "zone_bma": "กรุงเทพตะวันออก",
+      "pop_total_2567": 94194,
+      "pop_male_2567": 43668,
+      "pop_female_2567": 50526,
+      "households_2567": 48118,
+      "area_km2": 25.98,
+      "pop_density_km2": 3625.6,
+      "pop_0_14": 15339,
+      "pop_15_59": 64187,
+      "pop_60_plus": 14668,
+      "pop_65_plus": 9616,
+      "pct_youth_0_14": 16.28,
+      "pct_working_15_59": 68.14,
+      "pct_elderly_60_plus": 15.57,
+      "pct_elderly_65_plus": 10.21,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 22.85,
+      "oadr_65_to_15_64": 13.89,
+      "aging_index": 95.6,
+      "births_2567": 3713,
+      "deaths_2567": 2171,
+      "natural_increase_2567": 1542,
+      "cbr_2567": 39.42,
+      "cdr_2567": 23.05,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 66504,
+      "cum_deaths_10yr": 10117,
+      "cum_natural_increase_10yr": 56387,
+      "in_migration_2561": 4672,
+      "out_migration_2561": 5639,
+      "net_migration_2561": -967,
+      "net_migration_rate_2561": -10.27,
+      "cum_movein_10yr": 56509,
+      "cum_moveout_10yr": 86840,
+      "cum_net_migration_10yr": -30331,
+      "rank_elderly_desc": 37,
+      "rank_oadr_desc": 37,
+      "rank_net_mig_10yr_asc": 7,
+      "rank_natural_asc": 48,
+      "rank_density_desc": 40,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "vienna"
+      ],
+      "age_17_pct": [
+        4.69,
+        5.59,
+        6.01,
+        6.7,
+        7.01,
+        6.46,
+        7.1,
+        8.39,
+        8.33,
+        8.85,
+        8.28,
+        7.04,
+        5.36,
+        3.94,
+        2.52,
+        1.78,
+        1.97
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 6904,
+          "out": 9000,
+          "net": -2096
+        },
+        {
+          "year": 2553,
+          "in": 5877,
+          "out": 8142,
+          "net": -2265
+        },
+        {
+          "year": 2554,
+          "in": 6202,
+          "out": 8361,
+          "net": -2159
+        },
+        {
+          "year": 2555,
+          "in": 6182,
+          "out": 8565,
+          "net": -2383
+        },
+        {
+          "year": 2556,
+          "in": 5964,
+          "out": 10418,
+          "net": -4454
+        },
+        {
+          "year": 2557,
+          "in": 5634,
+          "out": 10862,
+          "net": -5228
+        },
+        {
+          "year": 2558,
+          "in": 5142,
+          "out": 10178,
+          "net": -5036
+        },
+        {
+          "year": 2559,
+          "in": 4973,
+          "out": 9836,
+          "net": -4863
+        },
+        {
+          "year": 2560,
+          "in": 4959,
+          "out": 5839,
+          "net": -880
+        },
+        {
+          "year": 2561,
+          "in": 4672,
+          "out": 5639,
+          "net": -967
+        }
+      ]
+    },
+    {
+      "dcode": 1044,
+      "district_th": "สะพานสูง",
+      "district_en": "Saphan Sung",
+      "zone_bma": "กรุงเทพตะวันออก",
+      "pop_total_2567": 96745,
+      "pop_male_2567": 44877,
+      "pop_female_2567": 51868,
+      "households_2567": 43914,
+      "area_km2": 28.124,
+      "pop_density_km2": 3439.9,
+      "pop_0_14": 16269,
+      "pop_15_59": 65526,
+      "pop_60_plus": 14950,
+      "pop_65_plus": 9407,
+      "pct_youth_0_14": 16.82,
+      "pct_working_15_59": 67.73,
+      "pct_elderly_60_plus": 15.45,
+      "pct_elderly_65_plus": 9.72,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 22.82,
+      "oadr_65_to_15_64": 13.24,
+      "aging_index": 91.9,
+      "births_2567": 247,
+      "deaths_2567": 430,
+      "natural_increase_2567": -183,
+      "cbr_2567": 2.55,
+      "cdr_2567": 4.44,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 3315,
+      "cum_deaths_10yr": 3708,
+      "cum_natural_increase_10yr": -393,
+      "in_migration_2561": 4942,
+      "out_migration_2561": 9380,
+      "net_migration_2561": -4438,
+      "net_migration_rate_2561": -45.87,
+      "cum_movein_10yr": 59619,
+      "cum_moveout_10yr": 59666,
+      "cum_net_migration_10yr": -47,
+      "rank_elderly_desc": 39,
+      "rank_oadr_desc": 38,
+      "rank_net_mig_10yr_asc": 38,
+      "rank_natural_asc": 24,
+      "rank_density_desc": 42,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "nagareyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        4.93,
+        5.39,
+        6.49,
+        6.65,
+        7.16,
+        6.65,
+        7.26,
+        8.52,
+        8.08,
+        8.43,
+        7.89,
+        7.1,
+        5.73,
+        4.13,
+        2.35,
+        1.54,
+        1.71
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 6127,
+          "out": 5811,
+          "net": 316
+        },
+        {
+          "year": 2553,
+          "in": 5837,
+          "out": 5595,
+          "net": 242
+        },
+        {
+          "year": 2554,
+          "in": 5749,
+          "out": 4989,
+          "net": 760
+        },
+        {
+          "year": 2555,
+          "in": 6197,
+          "out": 4946,
+          "net": 1251
+        },
+        {
+          "year": 2556,
+          "in": 6602,
+          "out": 4852,
+          "net": 1750
+        },
+        {
+          "year": 2557,
+          "in": 6475,
+          "out": 4829,
+          "net": 1646
+        },
+        {
+          "year": 2558,
+          "in": 6161,
+          "out": 4798,
+          "net": 1363
+        },
+        {
+          "year": 2559,
+          "in": 6237,
+          "out": 4783,
+          "net": 1454
+        },
+        {
+          "year": 2560,
+          "in": 5292,
+          "out": 9683,
+          "net": -4391
+        },
+        {
+          "year": 2561,
+          "in": 4942,
+          "out": 9380,
+          "net": -4438
+        }
+      ]
+    },
+    {
+      "dcode": 1045,
+      "district_th": "วังทองหลาง",
+      "district_en": "Wang Thonglang",
+      "zone_bma": "กรุงเทพกลาง",
+      "pop_total_2567": 103056,
+      "pop_male_2567": 46600,
+      "pop_female_2567": 56456,
+      "households_2567": 65168,
+      "area_km2": 19.265,
+      "pop_density_km2": 5349.4,
+      "pop_0_14": 16254,
+      "pop_15_59": 69578,
+      "pop_60_plus": 17224,
+      "pop_65_plus": 11646,
+      "pct_youth_0_14": 15.77,
+      "pct_working_15_59": 67.51,
+      "pct_elderly_60_plus": 16.71,
+      "pct_elderly_65_plus": 11.3,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 24.75,
+      "oadr_65_to_15_64": 15.5,
+      "aging_index": 106.0,
+      "births_2567": 525,
+      "deaths_2567": 593,
+      "natural_increase_2567": -68,
+      "cbr_2567": 5.09,
+      "cdr_2567": 5.75,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 8204,
+      "cum_deaths_10yr": 4236,
+      "cum_natural_increase_10yr": 3968,
+      "in_migration_2561": 6050,
+      "out_migration_2561": 9935,
+      "net_migration_2561": -3885,
+      "net_migration_rate_2561": -37.7,
+      "cum_movein_10yr": 68283,
+      "cum_moveout_10yr": 79559,
+      "cum_net_migration_10yr": -11276,
+      "rank_elderly_desc": 33,
+      "rank_oadr_desc": 33,
+      "rank_net_mig_10yr_asc": 25,
+      "rank_natural_asc": 28,
+      "rank_density_desc": 24,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "vienna",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        4.17,
+        5.14,
+        6.46,
+        6.53,
+        6.9,
+        6.28,
+        7.27,
+        8.66,
+        8.53,
+        8.76,
+        7.85,
+        6.73,
+        5.41,
+        4.09,
+        2.76,
+        2.04,
+        2.4
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 8406,
+          "out": 8218,
+          "net": 188
+        },
+        {
+          "year": 2553,
+          "in": 7353,
+          "out": 7572,
+          "net": -219
+        },
+        {
+          "year": 2554,
+          "in": 7078,
+          "out": 7683,
+          "net": -605
+        },
+        {
+          "year": 2555,
+          "in": 6911,
+          "out": 7512,
+          "net": -601
+        },
+        {
+          "year": 2556,
+          "in": 6862,
+          "out": 7294,
+          "net": -432
+        },
+        {
+          "year": 2557,
+          "in": 6571,
+          "out": 7472,
+          "net": -901
+        },
+        {
+          "year": 2558,
+          "in": 6284,
+          "out": 7306,
+          "net": -1022
+        },
+        {
+          "year": 2559,
+          "in": 6355,
+          "out": 7174,
+          "net": -819
+        },
+        {
+          "year": 2560,
+          "in": 6413,
+          "out": 9393,
+          "net": -2980
+        },
+        {
+          "year": 2561,
+          "in": 6050,
+          "out": 9935,
+          "net": -3885
+        }
+      ]
+    },
+    {
+      "dcode": 1046,
+      "district_th": "คลองสามวา",
+      "district_en": "Khlong Sam Wa",
+      "zone_bma": "กรุงเทพตะวันออก",
+      "pop_total_2567": 214311,
+      "pop_male_2567": 100401,
+      "pop_female_2567": 113910,
+      "households_2567": 93955,
+      "area_km2": 110.686,
+      "pop_density_km2": 1936.2,
+      "pop_0_14": 41032,
+      "pop_15_59": 151980,
+      "pop_60_plus": 21299,
+      "pop_65_plus": 13146,
+      "pct_youth_0_14": 19.15,
+      "pct_working_15_59": 70.92,
+      "pct_elderly_60_plus": 9.94,
+      "pct_elderly_65_plus": 6.13,
+      "aging_stage": "Pre-Aged Society (สังคมก่อนสูงวัย)",
+      "oadr_60_to_15_59": 14.01,
+      "oadr_65_to_15_64": 8.21,
+      "aging_index": 51.9,
+      "births_2567": 6,
+      "deaths_2567": 679,
+      "natural_increase_2567": -673,
+      "cbr_2567": 0.03,
+      "cdr_2567": 3.17,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 28,
+      "cum_deaths_10yr": 5136,
+      "cum_natural_increase_10yr": -5108,
+      "in_migration_2561": 14765,
+      "out_migration_2561": 7542,
+      "net_migration_2561": 7223,
+      "net_migration_rate_2561": 33.7,
+      "cum_movein_10yr": 142578,
+      "cum_moveout_10yr": 93711,
+      "cum_net_migration_10yr": 48867,
+      "rank_elderly_desc": 50,
+      "rank_oadr_desc": 50,
+      "rank_net_mig_10yr_asc": 50,
+      "rank_natural_asc": 2,
+      "rank_density_desc": 46,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "ห้องคลอดร้าง",
+        "ชานเมืองโตแต่ไม่ครบ"
+      ],
+      "matched_case_ids": [
+        "punggol",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        5.93,
+        6.5,
+        6.72,
+        7.12,
+        7.05,
+        6.23,
+        7.39,
+        9.16,
+        9.42,
+        10.24,
+        8.48,
+        5.83,
+        3.8,
+        2.48,
+        1.53,
+        1.07,
+        1.05
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 15189,
+          "out": 9531,
+          "net": 5658
+        },
+        {
+          "year": 2553,
+          "in": 15951,
+          "out": 9664,
+          "net": 6287
+        },
+        {
+          "year": 2554,
+          "in": 15357,
+          "out": 9889,
+          "net": 5468
+        },
+        {
+          "year": 2555,
+          "in": 15446,
+          "out": 10309,
+          "net": 5137
+        },
+        {
+          "year": 2556,
+          "in": 14986,
+          "out": 9770,
+          "net": 5216
+        },
+        {
+          "year": 2557,
+          "in": 15400,
+          "out": 9888,
+          "net": 5512
+        },
+        {
+          "year": 2558,
+          "in": 4893,
+          "out": 9921,
+          "net": -5028
+        },
+        {
+          "year": 2559,
+          "in": 15742,
+          "out": 9732,
+          "net": 6010
+        },
+        {
+          "year": 2560,
+          "in": 14849,
+          "out": 7465,
+          "net": 7384
+        },
+        {
+          "year": 2561,
+          "in": 14765,
+          "out": 7542,
+          "net": 7223
+        }
+      ]
+    },
+    {
+      "dcode": 1047,
+      "district_th": "บางนา",
+      "district_en": "Bang Na",
+      "zone_bma": "กรุงเทพใต้",
+      "pop_total_2567": 85001,
+      "pop_male_2567": 39112,
+      "pop_female_2567": 45889,
+      "households_2567": 78445,
+      "area_km2": 18.789,
+      "pop_density_km2": 4524.0,
+      "pop_0_14": 12197,
+      "pop_15_59": 57918,
+      "pop_60_plus": 14886,
+      "pop_65_plus": 10020,
+      "pct_youth_0_14": 14.35,
+      "pct_working_15_59": 68.14,
+      "pct_elderly_60_plus": 17.51,
+      "pct_elderly_65_plus": 11.79,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 25.7,
+      "oadr_65_to_15_64": 15.96,
+      "aging_index": 122.0,
+      "births_2567": 740,
+      "deaths_2567": 656,
+      "natural_increase_2567": 84,
+      "cbr_2567": 8.71,
+      "cdr_2567": 7.72,
+      "natural_decline_status": "Surplus (Births > Deaths)",
+      "cum_births_10yr": 20744,
+      "cum_deaths_10yr": 6503,
+      "cum_natural_increase_10yr": 14241,
+      "in_migration_2561": 4791,
+      "out_migration_2561": 7569,
+      "net_migration_2561": -2778,
+      "net_migration_rate_2561": -32.68,
+      "cum_movein_10yr": 56033,
+      "cum_moveout_10yr": 79975,
+      "cum_net_migration_10yr": -23942,
+      "rank_elderly_desc": 30,
+      "rank_oadr_desc": 31,
+      "rank_net_mig_10yr_asc": 13,
+      "rank_natural_asc": 36,
+      "rank_density_desc": 32,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "matched_case_ids": [
+        "vienna"
+      ],
+      "age_17_pct": [
+        3.89,
+        4.95,
+        5.51,
+        6.17,
+        7.04,
+        6.9,
+        7.41,
+        8.33,
+        7.91,
+        8.3,
+        8.44,
+        7.65,
+        5.72,
+        4.33,
+        2.82,
+        2.09,
+        2.55
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 6735,
+          "out": 8332,
+          "net": -1597
+        },
+        {
+          "year": 2553,
+          "in": 6316,
+          "out": 7809,
+          "net": -1493
+        },
+        {
+          "year": 2554,
+          "in": 5744,
+          "out": 8098,
+          "net": -2354
+        },
+        {
+          "year": 2555,
+          "in": 6074,
+          "out": 8196,
+          "net": -2122
+        },
+        {
+          "year": 2556,
+          "in": 5503,
+          "out": 7734,
+          "net": -2231
+        },
+        {
+          "year": 2557,
+          "in": 5437,
+          "out": 8166,
+          "net": -2729
+        },
+        {
+          "year": 2558,
+          "in": 5253,
+          "out": 7952,
+          "net": -2699
+        },
+        {
+          "year": 2559,
+          "in": 5158,
+          "out": 8055,
+          "net": -2897
+        },
+        {
+          "year": 2560,
+          "in": 5022,
+          "out": 8064,
+          "net": -3042
+        },
+        {
+          "year": 2561,
+          "in": 4791,
+          "out": 7569,
+          "net": -2778
+        }
+      ]
+    },
+    {
+      "dcode": 1048,
+      "district_th": "ทวีวัฒนา",
+      "district_en": "Thawi Watthana",
+      "zone_bma": "กรุงธนเหนือ",
+      "pop_total_2567": 80272,
+      "pop_male_2567": 37206,
+      "pop_female_2567": 43066,
+      "households_2567": 37042,
+      "area_km2": 50.159,
+      "pop_density_km2": 1600.3,
+      "pop_0_14": 11822,
+      "pop_15_59": 54258,
+      "pop_60_plus": 14192,
+      "pop_65_plus": 8858,
+      "pct_youth_0_14": 14.73,
+      "pct_working_15_59": 67.59,
+      "pct_elderly_60_plus": 17.68,
+      "pct_elderly_65_plus": 11.03,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 26.16,
+      "oadr_65_to_15_64": 14.86,
+      "aging_index": 120.0,
+      "births_2567": 144,
+      "deaths_2567": 358,
+      "natural_increase_2567": -214,
+      "cbr_2567": 1.79,
+      "cdr_2567": 4.46,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 2228,
+      "cum_deaths_10yr": 4437,
+      "cum_natural_increase_10yr": -2209,
+      "in_migration_2561": 3752,
+      "out_migration_2561": 9299,
+      "net_migration_2561": -5547,
+      "net_migration_rate_2561": -69.1,
+      "cum_movein_10yr": 43634,
+      "cum_moveout_10yr": 47358,
+      "cum_net_migration_10yr": -3724,
+      "rank_elderly_desc": 28,
+      "rank_oadr_desc": 28,
+      "rank_net_mig_10yr_asc": 33,
+      "rank_natural_asc": 21,
+      "rank_density_desc": 47,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "nagareyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        4.18,
+        5.05,
+        5.5,
+        6.36,
+        7.33,
+        6.69,
+        6.77,
+        7.43,
+        7.71,
+        8.39,
+        8.69,
+        8.23,
+        6.64,
+        4.39,
+        2.7,
+        1.88,
+        2.07
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 5325,
+          "out": 3679,
+          "net": 1646
+        },
+        {
+          "year": 2553,
+          "in": 4717,
+          "out": 3427,
+          "net": 1290
+        },
+        {
+          "year": 2554,
+          "in": 4684,
+          "out": 3648,
+          "net": 1036
+        },
+        {
+          "year": 2555,
+          "in": 4928,
+          "out": 3950,
+          "net": 978
+        },
+        {
+          "year": 2556,
+          "in": 4215,
+          "out": 3646,
+          "net": 569
+        },
+        {
+          "year": 2557,
+          "in": 4178,
+          "out": 3782,
+          "net": 396
+        },
+        {
+          "year": 2558,
+          "in": 4036,
+          "out": 3563,
+          "net": 473
+        },
+        {
+          "year": 2559,
+          "in": 4012,
+          "out": 3619,
+          "net": 393
+        },
+        {
+          "year": 2560,
+          "in": 3787,
+          "out": 8745,
+          "net": -4958
+        },
+        {
+          "year": 2561,
+          "in": 3752,
+          "out": 9299,
+          "net": -5547
+        }
+      ]
+    },
+    {
+      "dcode": 1049,
+      "district_th": "ทุ่งครุ",
+      "district_en": "Thung Khru",
+      "zone_bma": "กรุงธนใต้",
+      "pop_total_2567": 124064,
+      "pop_male_2567": 57702,
+      "pop_female_2567": 66362,
+      "households_2567": 57688,
+      "area_km2": 30.741,
+      "pop_density_km2": 4035.8,
+      "pop_0_14": 21053,
+      "pop_15_59": 84977,
+      "pop_60_plus": 18034,
+      "pop_65_plus": 11606,
+      "pct_youth_0_14": 16.97,
+      "pct_working_15_59": 68.49,
+      "pct_elderly_60_plus": 14.54,
+      "pct_elderly_65_plus": 9.35,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 21.22,
+      "oadr_65_to_15_64": 12.7,
+      "aging_index": 85.7,
+      "births_2567": 2,
+      "deaths_2567": 421,
+      "natural_increase_2567": -419,
+      "cbr_2567": 0.02,
+      "cdr_2567": 3.39,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 31,
+      "cum_deaths_10yr": 5188,
+      "cum_natural_increase_10yr": -5157,
+      "in_migration_2561": 6706,
+      "out_migration_2561": 3948,
+      "net_migration_2561": 2758,
+      "net_migration_rate_2561": 22.23,
+      "cum_movein_10yr": 76988,
+      "cum_moveout_10yr": 58898,
+      "cum_net_migration_10yr": 18090,
+      "rank_elderly_desc": 40,
+      "rank_oadr_desc": 40,
+      "rank_net_mig_10yr_asc": 43,
+      "rank_natural_asc": 12,
+      "rank_density_desc": 39,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "ห้องคลอดร้าง",
+        "ชานเมืองโตแต่ไม่ครบ"
+      ],
+      "matched_case_ids": [
+        "punggol",
+        "nagareyama"
+      ],
+      "age_17_pct": [
+        5.04,
+        5.67,
+        6.26,
+        6.89,
+        7.23,
+        6.58,
+        7.13,
+        8.6,
+        8.44,
+        8.69,
+        8.08,
+        6.86,
+        5.18,
+        3.74,
+        2.38,
+        1.65,
+        1.58
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 8941,
+          "out": 7153,
+          "net": 1788
+        },
+        {
+          "year": 2553,
+          "in": 8203,
+          "out": 6679,
+          "net": 1524
+        },
+        {
+          "year": 2554,
+          "in": 7716,
+          "out": 6426,
+          "net": 1290
+        },
+        {
+          "year": 2555,
+          "in": 7085,
+          "out": 5819,
+          "net": 1266
+        },
+        {
+          "year": 2556,
+          "in": 8209,
+          "out": 6418,
+          "net": 1791
+        },
+        {
+          "year": 2557,
+          "in": 8761,
+          "out": 6476,
+          "net": 2285
+        },
+        {
+          "year": 2558,
+          "in": 7381,
+          "out": 5567,
+          "net": 1814
+        },
+        {
+          "year": 2559,
+          "in": 7126,
+          "out": 6083,
+          "net": 1043
+        },
+        {
+          "year": 2560,
+          "in": 6860,
+          "out": 4329,
+          "net": 2531
+        },
+        {
+          "year": 2561,
+          "in": 6706,
+          "out": 3948,
+          "net": 2758
+        }
+      ]
+    },
+    {
+      "dcode": 1050,
+      "district_th": "บางบอน",
+      "district_en": "Bang Bon",
+      "zone_bma": "กรุงธนใต้",
+      "pop_total_2567": 99168,
+      "pop_male_2567": 47136,
+      "pop_female_2567": 52032,
+      "households_2567": 53919,
+      "area_km2": 34.745,
+      "pop_density_km2": 2854.2,
+      "pop_0_14": 18269,
+      "pop_15_59": 67844,
+      "pop_60_plus": 13055,
+      "pop_65_plus": 8223,
+      "pct_youth_0_14": 18.42,
+      "pct_working_15_59": 68.41,
+      "pct_elderly_60_plus": 13.16,
+      "pct_elderly_65_plus": 8.29,
+      "aging_stage": "Aging Society (สังคมสูงวัย)",
+      "oadr_60_to_15_59": 19.24,
+      "oadr_65_to_15_64": 11.31,
+      "aging_index": 71.5,
+      "births_2567": 176,
+      "deaths_2567": 624,
+      "natural_increase_2567": -448,
+      "cbr_2567": 1.77,
+      "cdr_2567": 6.29,
+      "natural_decline_status": "Deficit (Deaths > Births)",
+      "cum_births_10yr": 3331,
+      "cum_deaths_10yr": 2743,
+      "cum_natural_increase_10yr": 588,
+      "in_migration_2561": 5651,
+      "out_migration_2561": 7984,
+      "net_migration_2561": -2333,
+      "net_migration_rate_2561": -23.53,
+      "cum_movein_10yr": 69206,
+      "cum_moveout_10yr": 70273,
+      "cum_net_migration_10yr": -1067,
+      "rank_elderly_desc": 45,
+      "rank_oadr_desc": 45,
+      "rank_net_mig_10yr_asc": 37,
+      "rank_natural_asc": 10,
+      "rank_density_desc": 44,
+      "is_hospital_hub": false,
+      "problem_tags": [
+        "คนรุ่นใหม่ไหลออก",
+        "ห้องคลอดร้าง"
+      ],
+      "matched_case_ids": [
+        "nagareyama",
+        "vienna"
+      ],
+      "age_17_pct": [
+        4.85,
+        6.34,
+        7.23,
+        7.83,
+        8.07,
+        6.74,
+        6.56,
+        7.52,
+        8.0,
+        8.66,
+        8.38,
+        6.65,
+        4.87,
+        3.47,
+        1.95,
+        1.46,
+        1.41
+      ],
+      "mig_series_52_61": [
+        {
+          "year": 2552,
+          "in": 8341,
+          "out": 7301,
+          "net": 1040
+        },
+        {
+          "year": 2553,
+          "in": 8811,
+          "out": 7483,
+          "net": 1328
+        },
+        {
+          "year": 2554,
+          "in": 8034,
+          "out": 7409,
+          "net": 625
+        },
+        {
+          "year": 2555,
+          "in": 7220,
+          "out": 6492,
+          "net": 728
+        },
+        {
+          "year": 2556,
+          "in": 6840,
+          "out": 6655,
+          "net": 185
+        },
+        {
+          "year": 2557,
+          "in": 6857,
+          "out": 6886,
+          "net": -29
+        },
+        {
+          "year": 2558,
+          "in": 6022,
+          "out": 6188,
+          "net": -166
+        },
+        {
+          "year": 2559,
+          "in": 5615,
+          "out": 5789,
+          "net": -174
+        },
+        {
+          "year": 2560,
+          "in": 5815,
+          "out": 8086,
+          "net": -2271
+        },
+        {
+          "year": 2561,
+          "in": 5651,
+          "out": 7984,
+          "net": -2333
+        }
+      ]
+    }
+  ],
+  "migration_reasons": [
+    {
+      "reason_th": "หางานทำ (Looking for work)",
+      "bkk_migrants_thousand": 15.9,
+      "bkk_share_pct": 34.42,
+      "thailand_share_pct": 18.32,
+      "data_source": "NSO The Migration Survey 2568"
+    },
+    {
+      "reason_th": "ต้องการเปลี่ยนงาน (Change job)",
+      "bkk_migrants_thousand": 3.2,
+      "bkk_share_pct": 6.93,
+      "thailand_share_pct": 7.27,
+      "data_source": "NSO The Migration Survey 2568"
+    },
+    {
+      "reason_th": "ต้องการรายได้เพิ่มขึ้น (Higher income)",
+      "bkk_migrants_thousand": 0.8,
+      "bkk_share_pct": 1.73,
+      "thailand_share_pct": 1.66,
+      "data_source": "NSO The Migration Survey 2568"
+    },
+    {
+      "reason_th": "หน้าที่การงาน / ย้ายตามหน้าที่ (Job transfer / Duty)",
+      "bkk_migrants_thousand": 5.9,
+      "bkk_share_pct": 12.77,
+      "thailand_share_pct": 10.31,
+      "data_source": "NSO The Migration Survey 2568"
+    },
+    {
+      "reason_th": "ศึกษาต่อ (Education / Study)",
+      "bkk_migrants_thousand": 5.9,
+      "bkk_share_pct": 12.77,
+      "thailand_share_pct": 8.25,
+      "data_source": "NSO The Migration Survey 2568"
+    },
+    {
+      "reason_th": "ย้ายที่อยู่อาศัย / ซื้อบ้าน (Housing change / Purchase)",
+      "bkk_migrants_thousand": 2.8,
+      "bkk_share_pct": 6.06,
+      "thailand_share_pct": 18.76,
+      "data_source": "NSO The Migration Survey 2568"
+    },
+    {
+      "reason_th": "กลับภูมิลำเนา (Return home)",
+      "bkk_migrants_thousand": 0.0,
+      "bkk_share_pct": 0.0,
+      "thailand_share_pct": 12.03,
+      "data_source": "NSO The Migration Survey 2568"
+    },
+    {
+      "reason_th": "ติดตามคนในครอบครัว (Follow family member)",
+      "bkk_migrants_thousand": 9.5,
+      "bkk_share_pct": 20.56,
+      "thailand_share_pct": 16.75,
+      "data_source": "NSO The Migration Survey 2568"
+    },
+    {
+      "reason_th": "ทำกิจการครอบครัว (Family business)",
+      "bkk_migrants_thousand": 0.0,
+      "bkk_share_pct": 0.0,
+      "thailand_share_pct": 0.25,
+      "data_source": "NSO The Migration Survey 2568"
+    },
+    {
+      "reason_th": "รักษาตัว (Medical treatment)",
+      "bkk_migrants_thousand": 0.9,
+      "bkk_share_pct": 1.95,
+      "thailand_share_pct": 1.31,
+      "data_source": "NSO The Migration Survey 2568"
+    },
+    {
+      "reason_th": "ขาดคนดูแล (Lack of caregiver)",
+      "bkk_migrants_thousand": 1.4,
+      "bkk_share_pct": 3.03,
+      "thailand_share_pct": 1.66,
+      "data_source": "NSO The Migration Survey 2568"
+    },
+    {
+      "reason_th": "เพื่อดูแลผู้อื่น (Care for family member)",
+      "bkk_migrants_thousand": 0.0,
+      "bkk_share_pct": 0.0,
+      "thailand_share_pct": 1.99,
+      "data_source": "NSO The Migration Survey 2568"
+    },
+    {
+      "reason_th": "อื่น ๆ (Other)",
+      "bkk_migrants_thousand": 0.0,
+      "bkk_share_pct": 0.0,
+      "thailand_share_pct": 1.41,
+      "data_source": "NSO The Migration Survey 2568"
+    }
+  ],
+  "household_patterns": [
+    {
+      "pattern": "ย้ายมาคนเดียว (Moved alone / unattached)",
+      "bkk_migrants_thousand": 30.6,
+      "bkk_pct": 66.23,
+      "thailand_thousand": 365.7,
+      "thailand_pct": 57.9
+    },
+    {
+      "pattern": "ย้ายมาบางส่วนของครัวเรือน (Moved partial household)",
+      "bkk_migrants_thousand": 11.1,
+      "bkk_pct": 24.03,
+      "thailand_thousand": 100.6,
+      "thailand_pct": 15.93
+    },
+    {
+      "pattern": "ย้ายมาทั้งครัวเรือน (Moved whole household)",
+      "bkk_migrants_thousand": 4.5,
+      "bkk_pct": 9.74,
+      "thailand_thousand": 165.3,
+      "thailand_pct": 26.17
+    }
+  ],
+  "case_studies": [
+    {
+      "id": "toyama",
+      "title": "Toyama City (ญี่ปุ่น) — Compact City & Senior Transit",
+      "country": "ญี่ปุ่น",
+      "matches_tags": [
+        "สูงวัยเข้มข้น"
+      ],
+      "summary": "อุดหนุนที่อยู่อาศัยแนวรถไฟ/รถราง (LRT) + รถรางพื้นต่ำ (Low-floor) + บัตรโดยสารผู้สูงอายุ 100 เยน ทำให้ผู้สูงอายุ 60+ ใช้รถรางเพิ่มขึ้นถึง 350%",
+      "metric": "ผู้สูงอายุ 60+ ใช้รถรางเพิ่ม +350%",
+      "bkk_limitation": "ต้องเน้นระบบ Feeder และปรับปรุงทางเท้าไร้สิ่งกีดขวางรอบสถานีรถไฟฟ้าหลักและชุมชนชั้นใน",
+      "references": [
+        {
+          "label": "MLIT Japan — Toyama Compact City Policy",
+          "url": "https://www.mlit.go.jp/kokusai/itf/kokusai_policy_000010.html"
+        },
+        {
+          "label": "JLGC UK — Toyama's Compact City Blueprint",
+          "url": "https://en.jlgc.org.uk/latest/toyamas-compact-city-blueprint-for-addressing-japans-urban-challenges/"
+        }
+      ]
+    },
+    {
+      "id": "singapore_ageing",
+      "title": "Singapore — 2023 Action Plan for Successful Ageing (3Cs)",
+      "country": "สิงคโปร์",
+      "matches_tags": [
+        "สูงวัยเข้มข้น"
+      ],
+      "summary": "ขยายศูนย์ Active Ageing Centres ให้ครอบคลุม 220 แห่ง และเขตถนนปลอดภัยผู้สูงอายุ (Silver Zones) 50 แห่งภายในปี 2025 เชื่อมการดูแล Care–Contribution–Connectedness ในชุมชน",
+      "metric": "Active Ageing Centres 220 แห่ง · Silver Zones 50 แห่ง (2025)",
+      "bkk_limitation": "ต้องประสานความร่วมมือระหว่างศูนย์บริการสาธารณสุข (ศบส.) กทม., สปสช. และนิติบุคคล/ชุมชนในพื้นที่",
+      "references": [
+        {
+          "label": "Ministry of Health Singapore — Action Plan for Successful Ageing",
+          "url": "https://www.moh.gov.sg/others/resources-and-statistics/action-plan-for-successful-ageing/"
+        }
+      ]
+    },
+    {
+      "id": "vienna",
+      "title": "Vienna (ออสเตรีย) — Social & Limited-Profit Housing (LPHAs)",
+      "country": "ออสเตรีย",
+      "matches_tags": [
+        "คนรุ่นใหม่ไหลออก"
+      ],
+      "summary": "เกือบ 44% ของครัวเรือนอาศัยในที่อยู่อาศัยเพื่อสังคมและสมาคมไม่แสวงกำไร (LPHAs) ที่ควบคุมค่าเช่าตามต้นทุนจริงและแทรกตัวอยู่ใจกลางเมือง ไม่ผลักคนรุ่นใหม่ออกชานเมือง",
+      "metric": "~44% ของครัวเรือนอยู่ในที่อยู่อาศัยคุมค่าเช่าตามต้นทุน",
+      "bkk_limitation": "ประยุกต์ใช้ Inclusionary Zoning แลกโบนัส FAR คอนโดรอบรถไฟฟ้า หรือปรับปรุงอาคารร้างย่านชั้นในเป็นที่อยู่อาศัยเช่าระยะยาว",
+      "references": [
+        {
+          "label": "OECD Housing Policy Toolkit — Austria",
+          "url": "https://housingpolicytoolkit.oecd.org/www/CountryFiches/housing-policy-Austria.pdf"
+        },
+        {
+          "label": "UN-Habitat — Comparative Analysis on Non-Profit Housing",
+          "url": "https://unhabitat.org/sites/default/files/2023/04/final_comparative_analysis_on_non-profit_housing.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nagareyama",
+      "title": "Nagareyama City (ญี่ปุ่น) — Family & Commuter Childcare Hub",
+      "country": "ญี่ปุ่น",
+      "matches_tags": [
+        "ห้องคลอดร้าง"
+      ],
+      "summary": "สร้างจุดรับ–ส่งเด็ก (Transit Daycare Station) เชื่อมตรงกับสถานีรถไฟเพื่อให้พ่อแม่วัยทำงานฝากลูกก่อนขึ้นรถไฟไปทำงาน ดึงครอบครัวรุ่นใหม่จนประชากรโต +7.65% ในรอบ 5 ปี แตะ 215,130 คน (2025)",
+      "metric": "ประชากรโต +7.65% ใน 5 ปี (215,130 คน ณ ปี 2025)",
+      "bkk_limitation": "นำร่อง Station Nursery ที่สถานีเชื่อมต่อชานเมืองกับรถไฟฟ้าสายหลัก (เช่น หมอชิต, ลาดพร้าว, บางหว้า, อ่อนนุช)",
+      "references": [
+        {
+          "label": "World Bank — Urban Childcare & Nagareyama Case Study",
+          "url": "https://documents1.worldbank.org/curated/en/099712311092375603/pdf/IDU0686d663505050042d70a91b0b2df3763d757.pdf"
+        },
+        {
+          "label": "Urbalytics Japan — Tsukuba Express Corridor Population Growth",
+          "url": "https://www.urbalytics.jp/en/blog/tx-corridor-population-growth"
+        }
+      ]
+    },
+    {
+      "id": "punggol",
+      "title": "Punggol Digital District (สิงคโปร์) & EU 15-Minute Outskirts",
+      "country": "สิงคโปร์ / สหภาพยุโรป",
+      "matches_tags": [
+        "ชานเมืองโตแต่ไม่ครบ"
+      ],
+      "summary": "พัฒนาชานเมืองแบบครบวงจร รวมแหล่งงานดิจิทัล มหาวิทยาลัย ขนส่งมวลชน และ Mobility Hubs ไว้ใกล้ที่อยู่อาศัย ลดสภาพ 'เมืองนอน (Bedroom Suburb)' ที่ต้องเสียเวลาเดินทางเข้าชั้นใน",
+      "metric": "ลดการเดินทางข้ามเมืองด้วยศูนย์งาน–การเรียนรู้–ขนส่งในพื้นที่",
+      "bkk_limitation": "เน้นสร้าง Mobility Hubs, รถเมล์ Feeder ความถี่สูง และกระจายแหล่งงาน/บริการสาธารณะในเขตวงแหวนตะวันออกและธนบุรี",
+      "references": [
+        {
+          "label": "URA Singapore — Punggol Digital District",
+          "url": "https://www.ura.gov.sg/land-planning/shaping-our-city/punggol-digital-district/"
+        },
+        {
+          "label": "EU DREAMS Project — 15-Minute City in Suburban Outskirts",
+          "url": "https://dreams15mc.eu/images/4/45/2024_12_10_Deliverable2.1.DREAMS.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+qa_screenshots/
+qa_results.json
+scripts/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

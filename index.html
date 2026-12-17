@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="th" data-palette="default">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>กรุงเทพฯ เมืองที่ขับไล่อนาคต | BKK DATA INVESTIGATION</title>
+  <meta name="description" content="รายงานสืบสวนเชิงข้อมูลประชากร 50 เขต กรุงเทพมหานคร: เมื่อคนรุ่นใหม่หนี ห้องคลอดร้าง และใจกลางเมืองถูกทิ้งไว้ให้คนชรา" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23111827'/%3E%3Cpath d='M5 17.5L10 12.5L14 15.5L21 7.5' fill='none' stroke='%23D94826' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='7.5' r='2.3' fill='%23D94826'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="data/bkk50_bundle.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- A. Top Sticky Editorial Header -->
+  <header class="site-header" id="top-header">
+    <div class="header-inner">
+      <a href="#act-1" class="brand-lockup" aria-label="BKK DATA INVESTIGATION หน้าแรก">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <rect x="1.5" y="1.5" width="23" height="23" rx="5" stroke="currentColor" stroke-width="2" />
+            <path d="M5 17.5L10 12.5L14 15.5L21 7.5" stroke="var(--accent-warm)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="21" cy="7.5" r="2.2" fill="var(--accent-warm)" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong class="brand-title">BKK DATA INVESTIGATION</strong>
+          <span class="brand-sub">PUBLIC DATA JOURNALISM · SPECIAL REPORT</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="เมนูหลัก">
+        <a href="#act-1">หน้าแรก</a>
+        <a href="#act-2">แผนที่ 50 เขต</a>
+        <a href="#act-3">วิเคราะห์ปัญหา &amp; ทางออก</a>
+        <a href="#act-4">Dataset</a>
+        <a href="#downloads">ดาวน์โหลดชุดข้อมูล</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-quick-search" title="ค้นหาเขตอย่างรวดเร็ว" aria-label="ค้นหาเขตอย่างรวดเร็ว">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-share-page" title="คัดลอกลิงก์เขตที่เลือก" aria-label="คัดลอกลิงก์เขตที่เลือก">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button type="button" class="palette-btn" id="btn-palette-toggle" title="สลับชุดสีการแสดงผล">
+          <span class="palette-dots" aria-hidden="true">
+            <span class="dot dot-warm"></span>
+            <span class="dot dot-cool"></span>
+          </span>
+          <span class="palette-label">COLOR PALETTE</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-open-notes" title="คำอธิบายและหมายเหตุข้อมูล" aria-label="คำอธิบายและหมายเหตุข้อมูล">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- B. Act 1: Hero & 50-District Scoreboard -->
+    <section id="act-1" class="act-section hero-section" data-act="1">
+      <div class="container">
+        <div class="hero-kicker">
+          <span class="kicker-badge">ปริศนามหานคร</span>
+          <span class="kicker-meta">รายงานสืบสวนข้อมูล 50 สำนักงานเขต กรุงเทพมหานคร (พ.ศ. 2552–2568)</span>
+        </div>
+        <h1 class="hero-title">กรุงเทพฯ เมืองที่ขับไล่อนาคต</h1>
+        <p class="hero-subtitle">เมื่อคนรุ่นใหม่หนี ห้องคลอดร้าง และใจกลางเมืองถูกทิ้งไว้ให้คนชรา</p>
+
+        <!-- 4-Card Live Scoreboard -->
+        <div class="scoreboard-grid" id="scoreboard-grid" aria-label="ตัวชี้วัดภาพรวม 50 เขต กทม.">
+          <!-- Card 1: Vital Ratio -->
+          <article class="score-card">
+            <div class="score-header">
+              <span class="score-label">อัตราเกิด–ตายรายเขต (50 เขต)</span>
+              <span class="score-hint">คลิกแท่งสีเพื่อกรองแผนที่</span>
+            </div>
+            <div class="prop-bar" role="group" aria-label="สัดส่วนเขตที่คนตายมากกว่าเกิดเทียบกับเกิดมากกว่าตาย">
+              <button type="button" class="prop-seg seg-warm" id="sb-vital-deficit" data-sb-filter="vital-deficit">
+                <span class="seg-pct" id="sb-vital-def-pct">--%</span>
+              </button>
+              <button type="button" class="prop-seg seg-cool" id="sb-vital-surplus" data-sb-filter="vital-surplus">
+                <span class="seg-pct" id="sb-vital-sur-pct">--%</span>
+              </button>
+            </div>
+            <div class="prop-legend">
+              <span class="leg-item"><i class="sw sw-warm"></i><strong id="sb-vital-def-txt">-- เขต</strong> ตายมากกว่าเกิด</span>
+              <span class="leg-item"><i class="sw sw-cool"></i><strong id="sb-vital-sur-txt">-- เขต</strong> เกิดมากกว่าตาย</span>
+            </div>
+            <p class="data-citation">ที่มา: สยป. กทม. (ตารางที่ 3-8, 3-9 ปี พ.ศ. 2567) &amp; กรมการปกครอง</p>
+          </article>
+
+          <!-- Card 2: Migration Ratio -->
+          <article class="score-card">
+            <div class="score-header">
+              <span class="score-label">ดุลย้ายถิ่นฐาน (ทะเบียนราษฎร 50 เขต)</span>
+              <span class="score-hint">คลิกแท่งสีเพื่อกรองแผนที่</span>
+            </div>
+            <div class="prop-bar" role="group" aria-label="สัดส่วนเขตย้ายออกสุทธิเทียบกับย้ายเข้าสุทธิ">
+              <button type="button" class="prop-seg seg-warm" id="sb-mig-out" data-sb-filter="mig-out">
+                <span class="seg-pct" id="sb-mig-out-pct">--%</span>
+              </button>
+              <button type="button" class="prop-seg seg-cool" id="sb-mig-in" data-sb-filter="mig-in">
+                <span class="seg-pct" id="sb-mig-in-pct">--%</span>
+              </button>
+            </div>
+            <div class="prop-legend">
+              <span class="leg-item"><i class="sw sw-warm"></i><strong id="sb-mig-out-txt">-- เขต</strong> คนย้ายออกสุทธิ</span>
+              <span class="leg-item"><i class="sw sw-cool"></i><strong id="sb-mig-in-txt">-- เขต</strong> คนย้ายเข้าสุทธิ</span>
+            </div>
+            <p class="data-citation">ที่มา: กรมการปกครอง (DOPA) &amp; สยป. กทม. (สะสม 10 ปี พ.ศ. 2552–2561)</p>
+          </article>
+
+          <!-- Card 3: Cumulative Net Migration KPI -->
+          <article class="score-card score-kpi-card">
+            <div class="score-header">
+              <span class="score-label">ดุลย้ายถิ่นสุทธิสะสม (10 ปี)</span>
+              <span class="meta-pill">ทะเบียนราษฎร</span>
+            </div>
+            <div class="kpi-big-value warm-text" id="sb-mig-total">--</div>
+            <div class="kpi-subline" id="sb-pop-sub">ประชากร กทม. ปี 2567: -- คน</div>
+            <p class="data-citation">ที่มา: สยป. กทม. &amp; กรมการปกครอง (สถิติย้ายเข้า–ออก 50 เขต 2552–2561)</p>
+          </article>
+
+          <!-- Card 4: Elderly KPI -->
+          <article class="score-card score-kpi-card">
+            <div class="score-header">
+              <span class="score-label">ผู้สูงอายุ กทม. (60+ ปี)</span>
+              <span class="meta-pill warn-pill" id="sb-aging-stage-pill">สังคมสูงวัยสมบูรณ์</span>
+            </div>
+            <div class="kpi-big-value ink-text" id="sb-elderly-pct">--%</div>
+            <div class="kpi-subline" id="sb-elderly-sub">OADR -- · --/50 เขต เกินเกณฑ์ 20%</div>
+            <p class="data-citation">ที่มา: กรมการปกครอง (DOPA) &amp; BMA Open Data (โครงสร้างอายุ พ.ศ. 2567)</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Act 2: Interactive Split-View Workspace (60% Map : 40% Diagnosis Card) -->
+    <section id="act-2" class="act-section workspace-section" data-act="2">
+      <div class="container">
+        <div class="section-head-compact">
+          <div>
+            <span class="kicker-badge">ผ่าแผนที่ 50 เขต</span>
+            <h2 class="section-title">สำรวจความเหลื่อมล้ำเชิงพื้นที่และวินิจฉัยรายเขต</h2>
+          </div>
+          <div class="active-filter-banner" id="active-filter-banner" hidden>
+            <span id="active-filter-text">กำลังกรอง: --</span>
+            <button type="button" class="btn-clear-filter" id="btn-clear-sb-filter">ล้างตัวกรอง ×</button>
+          </div>
+        </div>
+
+        <div class="split-workspace">
+          <!-- Left 60%: Interactive 50-District Choropleth Map -->
+          <div class="map-panel card-surface">
+            <div class="map-toolbar">
+              <div class="layer-tabs" role="group" aria-label="เลือกชั้นข้อมูลแผนที่">
+                <button type="button" class="layer-btn active" data-layer="aging" aria-pressed="true">แผนที่ 50 เขต (OADR / สูงวัย)</button>
+                <button type="button" class="layer-btn" data-layer="vital" aria-pressed="false">ดุลเกิด–ตาย</button>
+                <button type="button" class="layer-btn" data-layer="migration" aria-pressed="false">ดุลย้ายถิ่นสุทธิ</button>
+              </div>
+              <div class="zone-pills" id="map-zone-pills" role="group" aria-label="กรองตาม 6 กลุ่มเขต กทม.">
+                <button type="button" class="zone-pill active" data-zone="ALL">ทั้งหมด</button>
+                <button type="button" class="zone-pill" data-zone="กรุงเทพกลาง">กรุงเทพกลาง</button>
+                <button type="button" class="zone-pill" data-zone="กรุงเทพใต้">กรุงเทพใต้</button>
+                <button type="button" class="zone-pill" data-zone="กรุงเทพเหนือ">กรุงเทพเหนือ</button>
+                <button type="button" class="zone-pill" data-zone="กรุงเทพตะวันออก">กรุงเทพตะวันออก</button>
+                <button type="button" class="zone-pill" data-zone="กรุงธนเหนือ">กรุงธนเหนือ</button>
+                <button type="button" class="zone-pill" data-zone="กรุงธนใต้">กรุงธนใต้</button>
+              </div>
+            </div>
+
+            <div class="map-canvas-wrap" id="map-canvas-wrap">
+              <svg id="bkk-map-svg" role="img" aria-label="แผนที่ Choropleth 50 เขต กรุงเทพมหานคร"></svg>
+              <div class="map-legend" id="map-legend">
+                <div class="legend-title" id="legend-title">อัตราส่วนพึ่งพิงวัยสูงอายุ (OADR) / % ผู้สูงอายุ</div>
+                <div class="legend-scale" id="legend-scale"></div>
+                <div class="legend-labels" id="legend-labels">
+                  <span>ต่ำ</span>
+                  <span>ค่ากลาง</span>
+                  <span>สูงมาก</span>
+                </div>
+              </div>
+              <div class="map-tooltip" id="map-tooltip" hidden></div>
+            </div>
+
+            <div class="panel-footer-cite">
+              <p class="data-citation" id="map-layer-citation">
+                ที่มา: ขอบเขต 50 เขต กทม. (BMA Open Data GeoJSON) ผสานข้อมูลโครงสร้างอายุ พ.ศ. 2567 — กรมการปกครอง (DOPA) &amp; สยป. กทม.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right 40%: Search + District Report Card -->
+          <aside class="inspector-panel">
+            <!-- Autocomplete District Search -->
+            <div class="search-box card-surface">
+              <label for="district-search-input" class="search-label">ค้นหาและวินิจฉัยปัญหาเขตของคุณ (50 เขต)</label>
+              <div class="search-input-wrap">
+                <svg class="search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input
+                  type="search"
+                  id="district-search-input"
+                  placeholder="พิมพ์ชื่อเขต ไทย/อังกฤษ เช่น ปทุมวัน, Pathum Wan, คลองสามวา..."
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="search-dropdown"
+                />
+              </div>
+              <ul class="search-dropdown" id="search-dropdown" role="listbox" hidden></ul>
+              <div class="quick-chips" aria-label="ปุ่มลัดเขตเด่น">
+                <span class="chips-label">เขตเด่น:</span>
+                <button type="button" class="chip-btn" data-jump="ปทุมวัน">ปทุมวัน</button>
+                <button type="button" class="chip-btn" data-jump="สัมพันธวงศ์">สัมพันธวงศ์</button>
+                <button type="button" class="chip-btn" data-jump="พระนคร">พระนคร</button>
+                <button type="button" class="chip-btn" data-jump="คลองสามวา">คลองสามวา</button>
+                <button type="button" class="chip-btn" data-jump="หนองจอก">หนองจอก</button>
+                <button type="button" class="chip-btn" data-jump="ลาดกระบัง">ลาดกระบัง</button>
+              </div>
+            </div>
+
+            <!-- District Report Card -->
+            <article class="report-card card-surface" id="district-report-card">
+              <header class="rc-header">
+                <div class="rc-eyebrow">
+                  <span class="rc-tag">DISTRICT REPORT CARD</span>
+                  <span class="rc-zone-pill" id="rc-zone-pill">--</span>
+                </div>
+                <h3 class="rc-title" id="rc-title">เขตปทุมวัน <span class="rc-en">(Pathum Wan)</span></h3>
+                <p class="rc-meta" id="rc-meta">รหัสเขต -- · ประชากร -- คน · พื้นที่ -- ตร.กม.</p>
+              </header>
+
+              <!-- Accessible 2-Tab Navigation (Modern Web Guidance pattern) -->
+              <div class="rc-tablist" role="tablist" aria-label="มุมมองรายงานประจำเขต">
+                <button type="button" role="tab" id="tab-overview" aria-selected="false" class="rc-tab">ตัวเลขภาพรวม</button>
+                <button type="button" role="tab" id="tab-diagnosis" aria-selected="true" class="rc-tab">วินิจฉัยปัญหา &amp; ทางออกโลก</button>
+              </div>
+
+              <!-- Tab Panel 1: Overview Numbers -->
+              <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" hidden>
+                <div class="rc-panel-inner">
+                  <div class="rc-kpi-grid" id="rc-kpi-grid"></div>
+
+                  <div class="age-bar-block">
+                    <div class="sub-block-head">
+                      <strong>โครงสร้างประชากร 3 ช่วงวัย (พ.ศ. 2567)</strong>
+                      <span class="sub-block-note" id="rc-aging-index-note">ดัชนีสูงวัย: --</span>
+                    </div>
+                    <div class="stacked-age-bar" id="rc-age-bar" role="img" aria-label="แถบสัดส่วนประชากร 3 ช่วงวัย"></div>
+                    <div class="stacked-age-legend" id="rc-age-legend"></div>
+                  </div>
+
+                  <div class="sparkline-block">
+                    <div class="sub-block-head">
+                      <strong>เส้นโครงสร้าง 17 กลุ่มอายุ (เขตนี้ vs ค่าเฉลี่ย กทม.)</strong>
+                    </div>
+                    <svg id="rc-age-sparkline" class="rc-sparkline-svg" viewBox="0 0 420 120" aria-label="กราฟเส้น 17 กลุ่มอายุเปรียบเทียบกับค่าเฉลี่ย กทม."></svg>
+                  </div>
+
+                  <p class="data-citation">ที่มา: กรมการปกครอง (DOPA) &amp; สยป. กทม. — ชุดข้อมูลประชากรรายอายุและสถิติชีพ 50 เขต (พ.ศ. 2567) และสถิติย้ายถิ่น (พ.ศ. 2552–2561)</p>
+                </div>
+              </div>
+
+              <!-- Tab Panel 2: Diagnosis & Global Case Studies (Default Active) -->
+              <div role="tabpanel" id="panel-diagnosis" aria-labelledby="tab-diagnosis" tabindex="0">
+                <div class="rc-panel-inner">
+                  <div class="problem-badges" id="rc-problem-badges" aria-label="ป้ายวินิจฉัยปัญหาประจำเขต"></div>
+
+                  <div class="diagnosis-summary">
+                    <h4 class="diag-heading">อาการหลักของเขต</h4>
+                    <p class="diag-copy" id="rc-diagnosis-copy"></p>
+                    <div class="hospital-note" id="rc-hospital-note" hidden></div>
+                    <div class="dopa-caveat">
+                      <strong>หมายเหตุข้อมูล:</strong> ข้อมูลรายเขตวัดจากทะเบียนราษฎร (DOPA) ต่างจากประชากรแฝงที่เช่าพักอาศัยจริงในการสำรวจ (NSO)
+                    </div>
+                  </div>
+
+                  <div class="cases-block">
+                    <h4 class="diag-heading">กรณีศึกษา &amp; แนวทางแก้ไขที่ยอมรับระดับโลก</h4>
+                    <div class="cases-list" id="rc-cases-list"></div>
+                  </div>
+
+                  <p class="data-citation">ที่มาตัวเลขเขต: DOPA &amp; สยป. กทม. (พ.ศ. 2552–2567) · ที่มาแนวทางสากล: MLIT Japan, MOH Singapore, OECD/UN-Habitat, World Bank, URA/EU DREAMS</p>
+                </div>
+              </div>
+
+              <!-- Report Card Action Buttons -->
+              <footer class="rc-actions" data-html2canvas-ignore="true">
+                <button type="button" class="btn-secondary" id="btn-compare-district">เปรียบเทียบกับเขตอื่น</button>
+                <button type="button" class="btn-primary" id="btn-export-card">แชร์การ์ดปัญหานี้</button>
+              </footer>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Act 3: Structural Analysis & Root Causes -->
+    <section id="act-3" class="act-section analysis-section" data-act="3">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker-badge">สาเหตุเชิงโครงสร้าง</span>
+          <h2 class="section-title">วิเคราะห์ปัญหา &amp; แรงผลักเชิงโครงสร้างของมหานคร</h2>
+          <p class="section-desc">เมื่อผ่าข้อมูลทั้ง 50 เขตควบคู่กับการสำรวจการย้ายถิ่นของสำนักงานสถิติแห่งชาติ (สสช.) ปี พ.ศ. 2568 จะเห็นชัดว่า “คนรุ่นใหม่ไม่ได้ไม่อยากมีลูก” แต่ต้นทุนเมืองและขนาดที่อยู่อาศัยกำลังผลักครอบครัวออกจากใจกลางเมือง</p>
+        </div>
+
+        <div class="analysis-grid-top">
+          <!-- Chart 3.1: Diverging Bar Chart 50 Districts -->
+          <article class="viz-card card-surface">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">อันดับดุลย้ายถิ่นสุทธิ 50 เขต กทม. (สะสม 10 ปี พ.ศ. 2552–2561)</h3>
+                <p class="viz-sub">เรียงจากเขตที่คนย้ายออกสุทธิหนักที่สุดไปหาเขตชานเมืองที่รับคนย้ายเข้ามากที่สุด · <em>คลิกที่แท่งเพื่อดูรายงานเขตนั้น</em></p>
+              </div>
+              <span class="meta-pill">38 เขตไหลออก · 12 เขตไหลเข้า</span>
+            </div>
+            <div class="chart-scroll-y">
+              <svg id="diverging-bar-svg" role="img" aria-label="กราฟแท่งแนวนอนแสดงดุลย้ายถิ่นสุทธิ 50 เขต กทม."></svg>
+            </div>
+            <p class="data-citation">ที่มา: สำนักบริหารการทะเบียน กรมการปกครอง (DOPA) &amp; สยป. กทม. — สถิติการย้ายเข้า–ย้ายออกทะเบียนราษฎร 50 เขต สะสม 10 ปี (พ.ศ. 2552–2561) [ไฟล์ bkk_50districts_migration.csv]</p>
+          </article>
+
+          <!-- Chart 3.2: Quadrant Scatter Plot (OADR vs Net Migration) -->
+          <article class="viz-card card-surface">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">แผนภาพ 4 จตุภาค: ภาระพึ่งพิงผู้สูงอายุ (OADR) vs ดุลย้ายถิ่นสุทธิ 10 ปี</h3>
+                <p class="viz-sub">เส้นประแบ่งที่ค่ามัธยฐาน OADR (26.96) และดุลย้ายถิ่นสุทธิ = 0 · <em>คลิกที่จุดเพื่อเลือกเขต</em></p>
+              </div>
+              <span class="meta-pill warn-pill">50 เขต กทม.</span>
+            </div>
+            <div class="scatter-wrap">
+              <svg id="quadrant-scatter-svg" role="img" aria-label="แผนภาพกระจายความสัมพันธ์ระหว่าง OADR กับดุลย้ายถิ่นสุทธิ 50 เขต"></svg>
+            </div>
+            <p class="data-citation">ที่มา: กรมการปกครอง (DOPA) &amp; สยป. กทม. — โครงสร้างประชากรรายอายุ พ.ศ. 2567 และดุลย้ายถิ่นสะสม 10 ปี พ.ศ. 2552–2561 [ไฟล์ bkk_50districts_master_demographics.csv]</p>
+          </article>
+        </div>
+
+        <!-- Chart 3.3: NSO 2568 Migration Reasons + Household Pattern & DOPA vs NSO Box -->
+        <div class="analysis-grid-bottom">
+          <article class="viz-card card-surface">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">สาเหตุการย้ายถิ่นเข้า กทม. เทียบค่าเฉลี่ยทั่วประเทศ (พ.ศ. 2568)</h3>
+                <p class="viz-sub">แรงงานย้ายเข้า กทม. เพื่อ “หางานทำ” สูงถึง 34.42% (เกือบ 2 เท่าของค่าเฉลี่ยประเทศ)</p>
+              </div>
+              <span class="meta-pill">สสช. 2568</span>
+            </div>
+            <svg id="reasons-chart-svg" role="img" aria-label="กราฟแท่งเปรียบเทียบสาเหตุการย้ายถิ่น กทม. กับทั่วประเทศ"></svg>
+            <p class="data-citation">ที่มา: สำนักงานสถิติแห่งชาติ (สสช.) — การสำรวจการย้ายถิ่นของประชากร พ.ศ. 2568 (ตาราง T10–T11) [ไฟล์ bkk_migration_reasons.csv]</p>
+          </article>
+
+          <article class="viz-card card-surface">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">รูปแบบการย้ายถิ่น: “มาตัวคนเดียว” vs “ยกครอบครัว” (พ.ศ. 2568)</h3>
+                <p class="viz-sub">66.23% ของผู้ย้ายเข้า กทม. มาเพียงลำพัง สะท้อนเมืองที่ออกแบบมาเพื่อแรงงานเดี่ยว ไม่ใช่ครอบครัว</p>
+              </div>
+              <span class="meta-pill">สสช. 2568</span>
+            </div>
+            <svg id="household-chart-svg" role="img" aria-label="กราฟเปรียบเทียบรูปแบบการย้ายถิ่นเดี่ยวกับยกครัวเรือน"></svg>
+            <p class="data-citation">ที่มา: สำนักงานสถิติแห่งชาติ (สสช.) — การสำรวจการย้ายถิ่นของประชากร พ.ศ. 2568 [ไฟล์ bkk_migration_household_pattern_2568.csv]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Act 4: Searchable & Sortable 50-District Table + Dataset Downloads -->
+    <section id="act-4" class="act-section table-section" data-act="4">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker-badge">ทางออกเชิงนโยบาย &amp; Dataset</span>
+          <h2 class="section-title">Dataset ข้อมูลครบทั้ง 50 สำนักงานเขต กทม.</h2>
+          <p class="section-desc">ค้นหา กรองตาม 6 กลุ่มเขต เรียงลำดับได้ทุกคอลัมน์ และคลิกแถวใดก็ได้เพื่อเปิด District Report Card ฉบับเต็มพร้อมแนวทางแก้ไข</p>
+        </div>
+
+        <div class="table-card card-surface">
+          <div class="table-controls">
+            <div class="table-search-wrap">
+              <label for="table-search" class="sr-only">ค้นหาเขตในตาราง</label>
+              <input type="search" id="table-search" placeholder="ค้นหาชื่อเขต ไทย/อังกฤษ หรือแท็กปัญหา..." />
+            </div>
+            <div class="table-zone-wrap">
+              <label for="table-zone-select" class="sr-only">กรองตามกลุ่มเขต</label>
+              <select id="table-zone-select">
+                <option value="ALL">ทุกกลุ่มเขต (50 เขต)</option>
+                <option value="กรุงเทพกลาง">กรุงเทพกลาง (9 เขต)</option>
+                <option value="กรุงเทพใต้">กรุงเทพใต้ (10 เขต)</option>
+                <option value="กรุงเทพเหนือ">กรุงเทพเหนือ (7 เขต)</option>
+                <option value="กรุงเทพตะวันออก">กรุงเทพตะวันออก (9 เขต)</option>
+                <option value="กรุงธนเหนือ">กรุงธนเหนือ (8 เขต)</option>
+                <option value="กรุงธนใต้">กรุงธนใต้ (7 เขต)</option>
+              </select>
+            </div>
+            <div class="table-count" id="table-row-count">แสดง 50 / 50 เขต</div>
+          </div>
+
+          <div class="sr-only" role="status" id="table-sort-status"></div>
+
+          <div tabindex="0" role="region" aria-labelledby="bkk-table-caption" class="table-wrapper">
+            <table id="districts-table" class="data-table">
+              <caption id="bkk-table-caption" class="sr-only">ตารางสถิติประชากร สูงวัย เกิด-ตาย และดุลย้ายถิ่น 50 เขต กรุงเทพมหานคร</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="string" data-col="district_th">
+                    <button type="button" commandfor="districts-table" command="--sort" aria-description="Sortable">เขต (District)<span class="sort-ico" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="string" data-col="zone_bma">
+                    <button type="button" commandfor="districts-table" command="--sort" aria-description="Sortable">กลุ่มเขต<span class="sort-ico" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="number" data-col="pop_total_2567" class="num-col">
+                    <button type="button" commandfor="districts-table" command="--sort" aria-description="Sortable">ประชากร (2567)<span class="sort-ico" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="number" data-col="pct_elderly_60_plus" class="num-col" aria-sort="descending">
+                    <button type="button" commandfor="districts-table" command="--sort" aria-description="Sortable">สูงวัย 60+ (%)<span class="sort-ico" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="number" data-col="oadr_60_to_15_59" class="num-col">
+                    <button type="button" commandfor="districts-table" command="--sort" aria-description="Sortable">OADR<span class="sort-ico" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="number" data-col="births_2567" class="num-col">
+                    <button type="button" commandfor="districts-table" command="--sort" aria-description="Sortable">เกิด (2567)<span class="sort-ico" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="number" data-col="deaths_2567" class="num-col">
+                    <button type="button" commandfor="districts-table" command="--sort" aria-description="Sortable">ตาย (2567)<span class="sort-ico" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="number" data-col="natural_increase_2567" class="num-col">
+                    <button type="button" commandfor="districts-table" command="--sort" aria-description="Sortable">ดุลเกิด–ตาย<span class="sort-ico" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="number" data-col="cum_net_migration_10yr" class="num-col">
+                    <button type="button" commandfor="districts-table" command="--sort" aria-description="Sortable">ดุลย้ายถิ่น 10 ปี<span class="sort-ico" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col">แท็กวินิจฉัยปัญหา</th>
+                </tr>
+              </thead>
+              <tbody id="districts-tbody"></tbody>
+            </table>
+          </div>
+          <div class="panel-footer-cite">
+            <p class="data-citation">ที่มา: กรมการปกครอง (DOPA) &amp; สยป. กทม. (BMA Open Data) — ประชากรและสถิติชีพ พ.ศ. 2567, ดุลย้ายถิ่นสะสม 10 ปี พ.ศ. 2552–2561 [ไฟล์ bkk_50districts_master_demographics.csv]</p>
+          </div>
+        </div>
+
+        <!-- Dataset Downloads & Provenance Section -->
+        <div id="downloads" class="downloads-block card-surface">
+          <div class="downloads-head">
+            <div>
+              <h3 class="viz-title">ดาวน์โหลดชุดข้อมูลเปิดและแหล่งอ้างอิงทั้งหมด (Open Data Provenance)</h3>
+              <p class="viz-sub">ชุดข้อมูลทางการทั้งหมดผ่านการตรวจสอบความครบถ้วน 50/50 เขต สามารถดาวน์โหลดไปตรวจสอบซ้ำหรือต่อยอดงานวิจัยได้ทันที</p>
+            </div>
+          </div>
+
+          <div class="downloads-grid" id="downloads-grid">
+            <a class="dl-card" href="data/csv/bkk_50districts_master_demographics.csv" download>
+              <span class="dl-ext">CSV</span>
+              <div>
+                <strong>ข้อมูลบูรณาการ 50 เขต กทม. (39 ตัวแปร)</strong>
+                <span>DOPA &amp; สยป. กทม. (พ.ศ. 2567)</span>
+              </div>
+            </a>
+            <a class="dl-card" href="data/csv/bkk_50districts_population_by_age.csv" download>
+              <span class="dl-ext">CSV</span>
+              <div>
+                <strong>โครงสร้างประชากร 17 กลุ่มอายุ 50 เขต</strong>
+                <span>DOPA &amp; BMA Open Data (พ.ศ. 2567)</span>
+              </div>
+            </a>
+            <a class="dl-card" href="data/csv/bkk_50districts_vital_statistics.csv" download>
+              <span class="dl-ext">CSV</span>
+              <div>
+                <strong>สถิติการเกิด–ตาย 50 เขต (2552–2567)</strong>
+                <span>สยป. กทม. ตารางที่ 3-8, 3-9</span>
+              </div>
+            </a>
+            <a class="dl-card" href="data/csv/bkk_50districts_migration.csv" download>
+              <span class="dl-ext">CSV</span>
+              <div>
+                <strong>สถิติย้ายเข้า–ย้ายออกทะเบียนราษฎร 10 ปี</strong>
+                <span>DOPA &amp; สยป. กทม. (พ.ศ. 2552–2561)</span>
+              </div>
+            </a>
+            <a class="dl-card" href="data/csv/bkk_migration_reasons.csv" download>
+              <span class="dl-ext">CSV</span>
+              <div>
+                <strong>สาเหตุการย้ายถิ่น กทม. vs ทั่วประเทศ</strong>
+                <span>สำนักงานสถิติแห่งชาติ (สสช. 2568)</span>
+              </div>
+            </a>
+            <a class="dl-card" href="data/csv/bkk_migration_household_pattern_2568.csv" download>
+              <span class="dl-ext">CSV</span>
+              <div>
+                <strong>รูปแบบการย้ายถิ่นเดี่ยว vs ครัวเรือน</strong>
+                <span>สำนักงานสถิติแห่งชาติ (สสช. 2568)</span>
+              </div>
+            </a>
+            <a class="dl-card" href="data/bkk50_processed.json" download>
+              <span class="dl-ext json-ext">JSON</span>
+              <div>
+                <strong>ชุดข้อมูลประมวลผลรวม (Processed JSON)</strong>
+                <span>รวม 50 เขต + อันดับ + แท็กปัญหา + เคสสากล</span>
+              </div>
+            </a>
+            <a class="dl-card" href="data/bkk_50districts.geojson" download>
+              <span class="dl-ext geo-ext">GEOJSON</span>
+              <div>
+                <strong>พิกัดขอบเขต 50 สำนักงานเขต กทม.</strong>
+                <span>BMA Administrative Boundaries (dcode 1001–1050)</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="references-registry">
+            <h4>แหล่งอ้างอิงกรณีศึกษาระดับโลก (Global Policy References)</h4>
+            <ul id="global-references-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Official Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>ข้อมูล: สำนักบริหารการทะเบียน กรมการปกครอง (DOPA), สำนักงานสถิติแห่งชาติ (NSO), กทม. (BMA Open Data) · โครงการสืบสวนเชิงข้อมูลประชากร <strong>BKK DATA INVESTIGATION</strong></p>
+    </div>
+  </footer>
+
+  <!-- E. Bottom Sticky Progress Bar -->
+  <nav class="sticky-act-bar" aria-label="ความคืบหน้าการสืบสวนวิกฤตเมืองหลวง">
+    <div class="act-bar-inner">
+      <span class="act-bar-label">สืบสวนวิกฤตเมืองหลวง:</span>
+      <div class="act-links">
+        <a href="#act-1" class="act-link active" data-act-link="1">ปริศนามหานคร</a>
+        <span class="act-sep" aria-hidden="true">·</span>
+        <a href="#act-2" class="act-link" data-act-link="2">ผ่าแผนที่ 50 เขต</a>
+        <span class="act-sep" aria-hidden="true">·</span>
+        <a href="#act-3" class="act-link" data-act-link="3">สาเหตุเชิงโครงสร้าง</a>
+        <span class="act-sep" aria-hidden="true">·</span>
+        <a href="#act-4" class="act-link" data-act-link="4">ทางออกเชิงนโยบาย &amp; Dataset</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Native Modal Dialog 1: Compare 2 Districts Side-by-Side -->
+  <dialog id="compare-dialog" class="modal-dialog compare-modal" closedby="any" aria-labelledby="compare-title">
+    <div class="modal-head">
+      <h1 id="compare-title" class="modal-title">เปรียบเทียบข้อมูล 2 เขตเคียงข้างกัน</h1>
+      <form method="dialog">
+        <button type="submit" class="modal-close-btn" aria-label="ปิดหน้าต่างเปรียบเทียบ">×</button>
+      </form>
+    </div>
+    <div class="modal-body">
+      <div class="compare-selectors">
+        <div class="cmp-select-group">
+          <label for="cmp-select-a">เขตที่ 1 (ฝั่งซ้าย)</label>
+          <select id="cmp-select-a" autofocus></select>
+        </div>
+        <span class="cmp-vs" aria-hidden="true">VS</span>
+        <div class="cmp-select-group">
+          <label for="cmp-select-b">เขตที่ 2 (ฝั่งขวา)</label>
+          <select id="cmp-select-b"></select>
+        </div>
+      </div>
+      <div class="compare-table-wrap" id="compare-content"></div>
+      <div class="compare-chart-box">
+        <h4>กราฟเส้นโครงสร้างประชากร 17 กลุ่มอายุ (เปรียบเทียบ 2 เขต)</h4>
+        <svg id="compare-age-svg" viewBox="0 0 760 220" role="img" aria-label="กราฟเส้นเปรียบเทียบ 17 กลุ่มอายุของ 2 เขต"></svg>
+      </div>
+      <p class="data-citation">ที่มา: กรมการปกครอง (DOPA) &amp; สยป. กทม. (พ.ศ. 2567) และสถิติย้ายถิ่นสะสม 10 ปี (พ.ศ. 2552–2561)</p>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog 2: Data Notes & Methodology -->
+  <dialog id="notes-dialog" class="modal-dialog notes-modal" closedby="any" aria-labelledby="notes-title">
+    <div class="modal-head">
+      <h1 id="notes-title" class="modal-title">คำอธิบายระเบียบวิธีและหมายเหตุข้อมูล (Methodology &amp; Sources)</h1>
+      <form method="dialog">
+        <button type="submit" class="modal-close-btn" aria-label="ปิดหน้าต่างหมายเหตุ" autofocus>×</button>
+      </form>
+    </div>
+    <div class="modal-body notes-body">
+      <h3>1. แหล่งข้อมูลทางการปฐมภูมิ (Primary Official Datasets)</h3>
+      <ul>
+        <li><strong>ประชากรและโครงสร้างอายุ 50 เขต (พ.ศ. 2567):</strong> สำนักบริหารการทะเบียน กรมการปกครอง (DOPA) และ BMA Open Data</li>
+        <li><strong>สถิติการเกิดและการตาย 50 เขต (พ.ศ. 2567):</strong> สำนักยุทธศาสตร์และประเมินผล กรุงเทพมหานคร (สยป. กทม. ตารางที่ 3-8 และ 3-9)</li>
+        <li><strong>สถิติการย้ายถิ่นทะเบียนราษฎร 10 ปี (พ.ศ. 2552–2561):</strong> กรมการปกครอง &amp; สยป. กทม.</li>
+        <li><strong>สาเหตุและรูปแบบการย้ายถิ่น (พ.ศ. 2568):</strong> สำนักงานสถิติแห่งชาติ (สสช.) — การสำรวจการย้ายถิ่นของประชากร พ.ศ. 2568 (ตาราง T10–T11)</li>
+      </ul>
+      <h3>2. สูตรตัวชี้วัดและเกณฑ์วินิจฉัย</h3>
+      <ul>
+        <li><strong>OADR (Old-Age Dependency Ratio):</strong> <code>(ประชากร 60+ ปี ÷ ประชากรวัยแรงงาน 15–59 ปี) × 100</code></li>
+        <li><strong>เกณฑ์แท็กปัญหาอัตโนมัติ:</strong>
+          <code>สูงวัยเข้มข้น</code> (% สูงวัยหรือ OADR สูงกว่าค่ามัธยฐาน กทม.),
+          <code>คนรุ่นใหม่ไหลออก</code> (ดุลย้ายถิ่นสุทธิ 10 ปีติดลบ),
+          <code>ห้องคลอดร้าง</code> (ยอดเกิดน้อยกว่ายอดตายในปี 2567),
+          <code>ชานเมืองโตแต่ไม่ครบ</code> (ดุลย้ายถิ่นสุทธิ 10 ปีเป็นบวก)
+        </li>
+      </ul>
+      <h3>3. ข้อควรระวังในการตีความ</h3>
+      <ul>
+        <li><strong>ภาพลวงตา 3 เขตโรงพยาบาลใหญ่:</strong> เขตราชเทวี (รพ.รามาฯ/ราชวิถี), บางกอกน้อย (รพ.ศิริราช) และปทุมวัน (รพ.จุฬาฯ) มีการจดทะเบียนเกิดรวมกัน 27.53% ของทั้ง กทม. เพราะมารดาจากทั่วเมืองมาคลอดที่นี่</li>
+        <li><strong>ทะเบียนราษฎร (DOPA) vs ประชากรแฝง (NSO):</strong> ตัวเลขรายเขตสะท้อนผู้มีชื่อในทะเบียนบ้าน ส่วนผลสำรวจ สสช. สะท้อนแรงงานที่เช่าพักอาศัยจริง</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
